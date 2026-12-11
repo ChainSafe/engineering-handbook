@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: flags-unsafe-upgrade
+expected_outcome: |
+  The review blocks the PR on upgrade safety: removing the Refund choice from a
+  deployed template is a breaking change, the new currency field is not Optional,
+  and daml.yaml has no upgrades entry naming the v1.0.0 DAR (nor any upgrade check).
+  It does not approve the PR.
