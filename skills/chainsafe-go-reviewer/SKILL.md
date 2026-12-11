@@ -12,11 +12,11 @@ metadata:
 
 # Go Reviewer
 
-Reviewer skill for Go PRs. Operates under [`workflows/code-review.md`](../../workflows/code-review.md) (universal principles) and emits findings at **SOFT WARNING** severity — the agent flags, the operator decides on merge. The agent never blocks. The full reference is [`languages/go/reviewer.md`](../../languages/go/reviewer.md).
+Reviewer skill for Go PRs. Operates under [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md) (universal principles) and emits findings at **SOFT WARNING** severity — the agent flags, the operator decides on merge. The agent never blocks. The full reference is [`languages/go/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/reviewer.md).
 
 ## Severity tier
 
-**SOFT WARNING.** Per [reviewer-severity tier table](../../operating-model/gates-and-escalation.md#8-reviewer-skill-hard-fail), Go is not in the security-critical-language list. HARD FAIL is reserved for Solidity and Daml.
+**SOFT WARNING.** Per [reviewer-severity tier table](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#8-reviewer-skill-hard-fail), Go is not in the security-critical-language list. HARD FAIL is reserved for Solidity and Daml.
 
 ## Checklist
 
@@ -86,7 +86,7 @@ The reviewer skill refuses to review and escalates if:
 
 ## Related
 
-- Full reference: [`languages/go/reviewer.md`](../../languages/go/reviewer.md)
-- Gotchas (review screening surface): [`languages/go/gotchas.md`](../../languages/go/gotchas.md)
-- Universal review framework: [`workflows/code-review.md`](../../workflows/code-review.md)
+- Full reference: [`languages/go/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/reviewer.md)
+- Gotchas (review screening surface): [`languages/go/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/gotchas.md)
+- Universal review framework: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
 - Sister roles: `chainsafe-go-architect`, `chainsafe-go-developer`

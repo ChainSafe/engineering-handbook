@@ -11,7 +11,7 @@ metadata:
 
 # Solidity Architect
 
-Use this when designing Solidity systems at ChainSafe — Sygma-shaped work or any contract. **Every decision here is a security decision.** The reviewer skill is HARD FAIL tier. Architecture that doesn't anticipate that will get blocked. Full reference: [`languages/solidity/architect.md`](../../languages/solidity/architect.md).
+Use this when designing Solidity systems at ChainSafe — Sygma-shaped work or any contract. **Every decision here is a security decision.** The reviewer skill is HARD FAIL tier. Architecture that doesn't anticipate that will get blocked. Full reference: [`languages/solidity/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/architect.md).
 
 ## Key Solidity-specific decisions
 
@@ -79,6 +79,6 @@ Migrating between upgrade strategies is itself a migration risk. Pick once.
 
 ## Related
 
-- Full reference: [`languages/solidity/architect.md`](../../languages/solidity/architect.md)
+- Full reference: [`languages/solidity/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/architect.md)
 - Sister roles: `chainsafe-solidity-developer`, `chainsafe-solidity-reviewer` (HARD FAIL tier)
 - Workflow: `chainsafe-research-plan-implement`
