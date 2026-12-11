@@ -23,7 +23,11 @@ Separate thinking from typing. Research prevents ignorant changes. The plan prev
 Research → Plan → Annotate (repeat 1–6×) → Decompose → Implement
 ```
 
-All phases run in a **single long session**. Do not split across separate sessions. Context built during research and planning carries through to implementation. The plan document survives compaction and serves as the persistent source of truth.
+**Research through decomposition run in one session.** The context built while reading the code is what makes the plan good, and the annotation rounds build on it.
+
+**Implementation starts in a fresh session**, seeded from `research.md` and `plan.md` only (`/clear` in Claude Code, or a new session). The two files are the handoff, and that is a test of the plan: if a fresh session cannot implement from them, the plan is not finished. A clean context leaves the whole window for implementation and keeps abandoned research tangents and rejected approaches out of it. Staying in the same session is fine when the context is still small and the work is a single issue.
+
+Research and planning are where model strength pays off: run them on an Opus-class model, at higher effort for hard or security-critical systems. Implementing an approved plan is mechanical and runs well at default effort. See [model and tool selection](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/model-and-tool-selection.md).
 
 ---
 
@@ -36,6 +40,7 @@ Before planning anything, deeply read the relevant code. Surface-level skimming 
 - Read the specified folders/files in depth — understand how the code works, what it does, and all its specificities
 - Study the intricacies of the systems involved
 - Look for existing patterns, conventions, caching layers, ORM conventions, and reusable logic
+- For wide sweeps — many directories, naming conventions, "where is X used" — delegate the search to sub-agents (Claude Code's Explore agent, on a smaller tier) so the file dumps stay out of the main context. Sub-agents find; the main session reads the code that matters in depth. Do not delegate the understanding.
 - Write all findings into `research.md` — never give a verbal summary only
 
 **Example directives:**
@@ -60,6 +65,7 @@ Once the human has reviewed `research.md`, create a detailed implementation plan
 - Code snippets showing actual changes
 - File paths that will be modified
 - Considerations and trade-offs
+- How each task will be verified: a command that comes back pass or fail (a test, the typechecker, a linter, a reproduction script). A task is done when its check passes, not when the code compiles.
 
 **Reference implementations:** When available, use concrete reference implementations from the codebase or open-source projects. Working from a reference produces dramatically better results than designing from scratch.
 
@@ -127,18 +133,21 @@ Full reference: [`workflows/work-decomposition.md`](https://raw.githubuserconten
 
 When the human approves the plan, execute everything in one continuous run:
 
-> implement it all. when you're done with a task or phase, mark it as completed in the plan document. do not stop until all tasks and phases are completed. do not add unnecessary comments or jsdocs, do not use any or unknown types. continuously run typecheck to make sure you're not introducing new issues.
+> read research.md and plan.md, then implement it all. when you're done with a task or phase, mark it as completed in the plan document. do not stop until all tasks and phases are completed. do not add unnecessary comments or docs. follow the strictness rules of the language skill in scope. after each task, run its verification command from the plan and fix failures before moving on.
 
 **What each instruction means:**
 
 | Instruction | Purpose |
 |---|---|
+| "Read research.md and plan.md" | A fresh session starts from the artifacts, not from chat history |
 | "Implement it all" | Do everything in the plan, don't cherry-pick |
 | "Mark it as completed in the plan document" | The plan is the source of truth for progress |
 | "Do not stop until all tasks and phases are completed" | Don't pause for confirmation mid-flow |
-| "Do not add unnecessary comments or jsdocs" | Keep the code clean |
-| "Do not use any or unknown types" | Maintain strict typing |
-| "Continuously run typecheck" | Catch problems early |
+| "Do not add unnecessary comments or docs" | Keep the code clean |
+| "Follow the strictness rules of the language skill" | Strict typing and error discipline per language — no `any` in TypeScript, no unjustified `unwrap` in Rust, and so on. The matching `chainsafe-*-developer` skill holds the rules |
+| "Run its verification command" | Every task ends on a pass/fail signal; problems are caught where they were introduced |
+
+Where the operator has set them up, hooks make verification deterministic rather than a matter of following instructions — for example a Claude Code `PostToolUse` hook that runs the formatter and typechecker after each edit, or a `Stop` hook that blocks finishing while tests fail. Hooks live in the operator's settings; the agent suggests them, it does not install them.
 
 Implementation should be **boring**. All creative decisions were made in the annotation cycles.
 
@@ -162,6 +171,7 @@ Once implementation is running, the human's role shifts from architect to superv
 
 - For visual issues, use screenshots — they communicate faster than descriptions
 - Reference existing code: *"This table should look exactly like the users table, same header, same pagination, same row density."*
+- If two corrections in a row have not fixed it, stop patching: revert, clear the context, and re-scope from the plan.
 - When something goes wrong, **revert and re-scope** rather than patching: *"I reverted everything. Now all I want is to make the list view more minimal — nothing else."*
 
 ---
@@ -172,10 +182,10 @@ Once implementation is running, the human's role shifts from architect to superv
 2. **Research first, always.** Understand the existing system before proposing changes.
 3. **Write artifacts, not chat.** All research, plans, and progress live in markdown files — not in conversation history.
 4. **Respect the annotation cycle.** When told "don't implement yet," stop. Wait for human input.
-5. **Stay in a single session.** Context compounds — research informs planning, planning informs implementation.
+5. **The artifacts carry the context.** Research, planning and decomposition share a session; implementation starts fresh from `research.md` and `plan.md`.
 6. **The plan is the source of truth.** Mark tasks complete in the plan. Point back to it when context is needed.
 7. **Keep implementation mechanical.** All decisions are pre-made. Execute the plan faithfully.
-8. **Run typechecks continuously.** Don't accumulate errors — catch them as they happen.
+8. **Verify every task.** Each task in the plan has a pass/fail check; run it before marking the task done.
 9. **Decompose before implementing.** Epic → milestones → bite-sized issues, approved as part of the plan. A PR can only be as small as the issue behind it.
 10. **Never self-approve an oversized PR.** If the change won't fit one reviewable PR, stop and ask. The operator decides; the approval is recorded in the PR description.
 
