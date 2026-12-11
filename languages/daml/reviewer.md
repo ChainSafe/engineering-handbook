@@ -28,10 +28,15 @@ Authoritative references for these checks live in the [Canton docs](https://docs
 
 ### Upgrade safety
 
-- **Template signature changes** (adding/removing/reordering fields, changing types) in a package version that doesn't carry the appropriate `@upgrade` annotations or migration choices.
-- **Choices renamed or removed** without a deprecation path. Existing contracts and downstream code break silently.
+Template changes that ship to an existing ledger follow Smart Contract Upgrade (SCU) rules — see [Upgrade Compatibility](https://docs.canton.network/appdev/modules/m6-upgrade-compatibility). The upgrade is declared in `daml.yaml`: the new package version names the previous DAR in its `upgrades:` field, and the compiler checks compatibility at build time.
+
+- **Deployed template changed without an upgrade path.** No `upgrades:` entry, or no upgrade checks in CI (`dpm upgrade-check`, tests exercising v1 contracts under v2 — see [`developer.md`](./developer.md)). A new package name or a dropped `upgrades:` entry that sidesteps the compiler check, without a migration plan, is the same finding.
+- **Breaking change to a deployed template** — removing a field, choice, template, variant constructor or interface instance; changing a field's type; changing an interface definition. The SCU compiler rejects these. Deprecate a choice instead (body `abort "Deprecated."`).
+- **New field that is not `Optional`** on a template, choice argument, or record return type. Existing contracts read added fields as `None`.
+- **Signatory or observer expressions changed** so they compute a different result for existing contracts — transactions on those contracts abort.
+- **`ensure` tightened.** It is re-evaluated on fetch and exercise, so existing contracts that fail the new predicate become unusable.
+- **Template retired with `ensure False`** without a plan for its existing contracts, which become unarchivable.
 - **Key structure changes.** Keys are part of the ledger identity; changing them migrates nothing automatically.
-- **No migration choice** designed into a template that will need to be upgraded. Adding it later means manual operator workarounds.
 - **Package version not bumped** when the template surface changed.
 
 ### Privacy
@@ -75,7 +80,7 @@ Authoritative references for the above: [Authorization Model](https://docs.canto
 
 - Non-Daml code in the diff.
 - PR description doesn't name the threat model.
-- PR introduces template changes without an `@upgrade` strategy or migration choice.
+- PR changes a deployed template without an upgrade strategy (`upgrades:` in `daml.yaml` plus upgrade checks in CI, or a documented migration).
 - PR widens observer sets without an inline justification.
 - PR changes signatory set without explicit security review.
 
