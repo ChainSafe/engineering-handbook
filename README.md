@@ -32,6 +32,23 @@ Three top-level guiding documents sit at the repo root, layered from most genera
 
 **AI agents:** read [`AGENTS.md`](./AGENTS.md) (also `CLAUDE.md`) for read-order, escalation rules, and the operator contract. The handbook expects to be loaded as agent context, not just human reference.
 
+**Installing the skills in Claude Code:** the packaged skills in [`skills/`](./skills/) ship as the `chainsafe-handbook` plugin from this repo's marketplace. In Claude Code:
+
+```
+/plugin install chainsafe-handbook --marketplace ChainSafe/engineering-handbook
+```
+
+On versions older than 2.1.275, add the marketplace first: `/plugin marketplace add ChainSafe/engineering-handbook`, then `/plugin install chainsafe-handbook@chainsafe`. Skills then appear as `chainsafe-handbook:<skill-name>`; `/plugin marketplace update chainsafe` picks up new versions. To offer the plugin to everyone working in a repo, commit this to that repo's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "chainsafe": { "source": { "source": "github", "repo": "ChainSafe/engineering-handbook" } }
+  },
+  "enabledPlugins": { "chainsafe-handbook@chainsafe": true }
+}
+```
+
 **Hiring and external review:** the operating model, invariants, and language reviewer pages give the fastest read on how we work.
 
 ## Contributing
