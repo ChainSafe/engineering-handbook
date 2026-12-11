@@ -8,7 +8,7 @@
 #
 # This is the executable form of workflows/skill-description-tuning.md.
 # Read that runbook for the policy and the why. In one line: opt-in,
-# local-only, ~30-45 min wall-clock on Opus, real Anthropic API spend.
+# local-only, ~30-45 min wall-clock on Opus, real usage (seat allowance or API spend).
 # Not a CI gate. Run it only when you have a reason to.
 #
 # Usage:
@@ -20,7 +20,7 @@
 # Options:
 #   --eval-set PATH         Eval-set JSON. Default:
 #                           workflows/skill-description-tuning/<skill>.eval-set.json
-#   --model ID              Optimizer model. Default: claude-opus-4-6 (env: TUNE_MODEL).
+#   --model ID              Optimizer model. Default: opus (env: TUNE_MODEL). Any claude -p alias or ID.
 #   --max-iterations N      Improve/re-evaluate cycles. Default: 5.
 #   --results-dir DIR       Where results.json/report.html/log.txt land. Default: a
 #                           timestamped scratch dir OUTSIDE the repo (env: TUNE_RESULTS_DIR).
@@ -41,7 +41,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 # --- defaults -------------------------------------------------------------------
-MODEL="${TUNE_MODEL:-claude-opus-4-6}"
+MODEL="${TUNE_MODEL:-opus}"
 MAX_ITER=5
 EVAL_SET=""
 RESULTS_DIR=""
@@ -143,7 +143,7 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   exit 0
 fi
 
-echo "OPT-IN loop: local-only, ~30-45 min on Opus, real Anthropic API spend. Ctrl-C to abort."
+echo "OPT-IN loop: local-only, ~30-45 min on Opus, real usage (seat allowance or API spend). Ctrl-C to abort."
 mkdir -p "$RESULTS_DIR"
 cd "$SKILL_CREATOR_DIR"
 exec "${CMD[@]}"
