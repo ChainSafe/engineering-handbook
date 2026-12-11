@@ -18,6 +18,14 @@ For agents in runtimes that expose the GitHub MCP server (Claude Code, Cursor, C
 
 This is the richer channel: agents can navigate the handbook's link graph rather than working off the flattened `llms.txt` index. Prefer this when available.
 
+### Claude Code plugin (installing the skills)
+
+The packaged skills are also published as a Claude Code plugin, `chainsafe-handbook`, from the marketplace manifest at [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json). The plugin root is `skills/`, so installing it copies only the skills, not the whole handbook. Installation commands and the per-repo settings snippet are in the [README](../README.md#how-to-use-it).
+
+This is the preferred way for an engineer to get the skills into Claude Code: they load by description like any other skill, update with `/plugin marketplace update chainsafe`, and are namespaced (`chainsafe-handbook:<skill>`) so they never collide with personal skills. The skills link back to handbook pages by absolute raw URL, so the full references stay one fetch away.
+
+Installing a plugin is an operator decision: an agent may recommend it, but does not add marketplaces or install plugins from the session (see [model and tool selection](./model-and-tool-selection.md#discovery-how-an-agent-learns-what-tools-exist)).
+
 ### Future: in-house ChainSafe MCP server
 
 A dedicated ChainSafe MCP server is a possible future enhancement. It would add custom indexing, skill search, and ChainSafe-specific tooling beyond what the generic GitHub MCP provides. It is justified only if observed agent-usage patterns show GitHub MCP discovery is the bottleneck.
