@@ -15,9 +15,9 @@ Use this when designing Go systems at ChainSafe — Gossamer-shaped work or any 
 
 ## Operating context
 
-You are the architect role for Go work. The architectural framework (invariant naming, lifecycle, testability) is `.invariants`; consult [`invariants/invariants-framework.md`](../../invariants/invariants-framework.md) and [boorich/.invariants-starter-kit](https://github.com/boorich/.invariants-starter-kit) before proposing a design. This skill covers what is Go-specific *under* that framework.
+You are the architect role for Go work. The architectural framework (invariant naming, lifecycle, testability) is `.invariants`; consult [`invariants/invariants-framework.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/invariants-framework.md) and [boorich/.invariants-starter-kit](https://github.com/boorich/.invariants-starter-kit) before proposing a design. This skill covers what is Go-specific *under* that framework.
 
-The full reference is [`languages/go/architect.md`](../../languages/go/architect.md). Load that file for the complete guidance.
+The full reference is [`languages/go/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/architect.md). Load that file for the complete guidance.
 
 ## Key Go-specific decisions
 
@@ -63,7 +63,7 @@ This skill covers Go-specific *shape*; the framework is upstream.
 
 ## Related
 
-- Full reference: [`languages/go/architect.md`](../../languages/go/architect.md)
+- Full reference: [`languages/go/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/architect.md)
 - Sister roles: `chainsafe-go-developer` (implementation), `chainsafe-go-reviewer` (PR review)
 - Workflow: `chainsafe-research-plan-implement` for the design-to-implementation flow
-- Framework: [`invariants/invariants-framework.md`](../../invariants/invariants-framework.md)
+- Framework: [`invariants/invariants-framework.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/invariants-framework.md)

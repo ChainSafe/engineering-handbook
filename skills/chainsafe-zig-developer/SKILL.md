@@ -11,7 +11,7 @@ metadata:
 
 # Zig Developer
 
-Idiomatic Zig at ChainSafe. Full reference: [`languages/zig/developer.md`](../../languages/zig/developer.md).
+Idiomatic Zig at ChainSafe. Full reference: [`languages/zig/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/developer.md).
 
 ## Tooling baselines
 
@@ -88,7 +88,7 @@ test "round-trips" {
 
 ## Related
 
-- Full reference: [`languages/zig/developer.md`](../../languages/zig/developer.md)
-- Idioms: [`languages/zig/idioms.md`](../../languages/zig/idioms.md) · Gotchas: [`languages/zig/gotchas.md`](../../languages/zig/gotchas.md)
+- Full reference: [`languages/zig/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/developer.md)
+- Idioms: [`languages/zig/idioms.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/idioms.md) · Gotchas: [`languages/zig/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/gotchas.md)
 - Sister roles: `chainsafe-zig-architect`, `chainsafe-zig-reviewer`
 - Upstream: [Zig Build System](https://ziglang.org/learn/build-system/), [Zig Language Reference](https://ziglang.org/documentation/master/)

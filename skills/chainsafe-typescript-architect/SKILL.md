@@ -11,7 +11,7 @@ metadata:
 
 # TypeScript Architect
 
-Use this when designing TypeScript systems at ChainSafe — Lodestar-shaped work or any TS package/library/app. Full reference: [`languages/typescript/architect.md`](../../languages/typescript/architect.md).
+Use this when designing TypeScript systems at ChainSafe — Lodestar-shaped work or any TS package/library/app. Full reference: [`languages/typescript/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/architect.md).
 
 ## Key TypeScript-specific decisions
 
@@ -85,7 +85,7 @@ Domain identifiers must not be interchangeable. Branded types enforce at the typ
 
 ## Related
 
-- Full reference: [`languages/typescript/architect.md`](../../languages/typescript/architect.md)
+- Full reference: [`languages/typescript/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/architect.md)
 - Sister roles: `chainsafe-typescript-developer`, `chainsafe-typescript-reviewer`
-- Framework: [`invariants/invariants-framework.md`](../../invariants/invariants-framework.md)
+- Framework: [`invariants/invariants-framework.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/invariants-framework.md)
 - Workflow: `chainsafe-research-plan-implement`
