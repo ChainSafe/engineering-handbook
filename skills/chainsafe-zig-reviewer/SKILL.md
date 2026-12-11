@@ -12,7 +12,7 @@ metadata:
 
 # Zig Reviewer
 
-Reviewer skill for Zig PRs. Universal review framework at [`workflows/code-review.md`](../../workflows/code-review.md); full Zig-specific reference at [`languages/zig/reviewer.md`](../../languages/zig/reviewer.md).
+Reviewer skill for Zig PRs. Universal review framework at [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md); full Zig-specific reference at [`languages/zig/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/reviewer.md).
 
 ## Severity tier
 
@@ -74,7 +74,7 @@ The reviewer skill refuses to review and escalates if:
 
 ## Related
 
-- Full reference: [`languages/zig/reviewer.md`](../../languages/zig/reviewer.md)
-- Gotchas: [`languages/zig/gotchas.md`](../../languages/zig/gotchas.md)
-- Universal review: [`workflows/code-review.md`](../../workflows/code-review.md)
+- Full reference: [`languages/zig/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/reviewer.md)
+- Gotchas: [`languages/zig/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/gotchas.md)
+- Universal review: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
 - Sister roles: `chainsafe-zig-architect`, `chainsafe-zig-developer`

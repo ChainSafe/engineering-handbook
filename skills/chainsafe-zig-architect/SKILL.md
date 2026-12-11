@@ -11,7 +11,7 @@ metadata:
 
 # Zig Architect
 
-Use this when designing Zig modules at ChainSafe — lodestar-z-shaped work (consensus libraries consumed by Lodestar across a C ABI) or any Zig library. Full reference: [`languages/zig/architect.md`](../../languages/zig/architect.md).
+Use this when designing Zig modules at ChainSafe — lodestar-z-shaped work (consensus libraries consumed by Lodestar across a C ABI) or any Zig library. Full reference: [`languages/zig/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/architect.md).
 
 ## When Zig (and when not)
 
@@ -68,8 +68,8 @@ Allocator ownership · error set · build-mode/safety posture · comptime surfac
 
 ## Related
 
-- Full reference: [`languages/zig/architect.md`](../../languages/zig/architect.md)
+- Full reference: [`languages/zig/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/architect.md)
 - Sister roles: `chainsafe-zig-developer`, `chainsafe-zig-reviewer`
-- Framework: [`invariants/invariants-framework.md`](../../invariants/invariants-framework.md)
+- Framework: [`invariants/invariants-framework.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/invariants-framework.md)
 - Workflow: `chainsafe-research-plan-implement`
 - Upstream: [Zig Language Reference](https://ziglang.org/documentation/master/), [Learn Zig](https://ziglang.org/learn/)

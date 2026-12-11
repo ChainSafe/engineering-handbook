@@ -9,7 +9,7 @@ metadata:
 
 # Code Review
 
-Universal review framework at ChainSafe. Two reviewer modes; language-specific surface lives in the language reviewer skills. Full reference: [`workflows/code-review.md`](../../workflows/code-review.md).
+Universal review framework at ChainSafe. Two reviewer modes; language-specific surface lives in the language reviewer skills. Full reference: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md).
 
 ## Universal principles
 
@@ -39,7 +39,7 @@ Check size first — it determines whether the rest of the review is real.
 - **Check the exemptions are clean.** Renames, deletions, generated code, lockfile bumps may be large only if that's *all* they are. A logic change hiding in a 4,000-line regeneration is what this catches.
 - **Never approve a large PR you skimmed.** Say you don't have time instead. Blind approval is worse than a slow review.
 
-[Gate §10](../../operating-model/gates-and-escalation.md#10-oversized-or-multi-concern-changes); author's side in [`workflows/pr-authoring.md`](../../workflows/pr-authoring.md#when-a-pr-has-to-be-bigger).
+[Gate §10](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#10-oversized-or-multi-concern-changes); author's side in [`workflows/pr-authoring.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/pr-authoring.md#when-a-pr-has-to-be-bigger).
 
 ## Speed of review
 
@@ -116,9 +116,9 @@ Escalate rather than reviewing if:
 
 ## Related
 
-- Full reference: [`workflows/code-review.md`](../../workflows/code-review.md)
-- Decomposition: [`workflows/work-decomposition.md`](../../workflows/work-decomposition.md) — what a reviewable PR is cut from
+- Full reference: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
+- Decomposition: [`workflows/work-decomposition.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/work-decomposition.md) — what a reviewable PR is cut from
 - Language reviewer skills: `chainsafe-go-reviewer`, `chainsafe-rust-reviewer`, `chainsafe-typescript-reviewer`, `chainsafe-solidity-reviewer`
 - Counterpart skill: `chainsafe-pr-author`
-- Invariants: [`invariants/agent-era-invariants.md`](../../invariants/agent-era-invariants.md)
-- HARD FAIL semantics: [`operating-model/gates-and-escalation.md`](../../operating-model/gates-and-escalation.md#8-reviewer-skill-hard-fail)
+- Invariants: [`invariants/agent-era-invariants.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/agent-era-invariants.md)
+- HARD FAIL semantics: [`operating-model/gates-and-escalation.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#8-reviewer-skill-hard-fail)

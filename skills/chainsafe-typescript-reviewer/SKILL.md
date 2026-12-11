@@ -12,7 +12,7 @@ metadata:
 
 # TypeScript Reviewer
 
-Reviewer skill for TypeScript PRs. Universal review framework at [`workflows/code-review.md`](../../workflows/code-review.md); full reference at [`languages/typescript/reviewer.md`](../../languages/typescript/reviewer.md).
+Reviewer skill for TypeScript PRs. Universal review framework at [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md); full reference at [`languages/typescript/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/reviewer.md).
 
 ## Severity tier
 
@@ -94,7 +94,7 @@ The reviewer skill refuses to review and escalates if:
 
 ## Related
 
-- Full reference: [`languages/typescript/reviewer.md`](../../languages/typescript/reviewer.md)
-- Gotchas: [`languages/typescript/gotchas.md`](../../languages/typescript/gotchas.md)
-- Universal review: [`workflows/code-review.md`](../../workflows/code-review.md)
+- Full reference: [`languages/typescript/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/reviewer.md)
+- Gotchas: [`languages/typescript/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/gotchas.md)
+- Universal review: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
 - Sister roles: `chainsafe-typescript-architect`, `chainsafe-typescript-developer`

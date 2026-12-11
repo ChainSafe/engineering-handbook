@@ -11,7 +11,7 @@ metadata:
 
 # Rust Developer
 
-Idiomatic Rust at ChainSafe. Full reference: [`languages/rust/developer.md`](../../languages/rust/developer.md).
+Idiomatic Rust at ChainSafe. Full reference: [`languages/rust/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/developer.md).
 
 ## Tooling baselines
 
@@ -123,9 +123,9 @@ Forest's [`AI_POLICY.md`](https://github.com/ChainSafe/forest/blob/main/AI_POLIC
 
 ## Related
 
-- Full reference: [`languages/rust/developer.md`](../../languages/rust/developer.md)
-- Idioms: [`languages/rust/idioms.md`](../../languages/rust/idioms.md)
-- Gotchas: [`languages/rust/gotchas.md`](../../languages/rust/gotchas.md)
+- Full reference: [`languages/rust/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/developer.md)
+- Idioms: [`languages/rust/idioms.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/idioms.md)
+- Gotchas: [`languages/rust/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/gotchas.md)
 - Sister roles: `chainsafe-rust-architect`, `chainsafe-rust-reviewer`
 - Forest AI policy: https://github.com/ChainSafe/forest/blob/main/AI_POLICY.md
 - Upstream: [Effective Rust](https://effective-rust.com/) · [The Rust Book](https://doc.rust-lang.org/book/)
