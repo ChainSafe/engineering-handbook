@@ -5,6 +5,7 @@ on:
     paths:
       - 'skills/**'
       - 'llms.txt'
+      - '.claude-plugin/**'
       - 'scripts/check-skills-sync.sh'
       - 'scripts/check-skill-descriptions.sh'
       - '.github/workflows/skills-sync.yml'
