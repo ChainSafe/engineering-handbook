@@ -12,7 +12,7 @@ metadata:
 
 # Rust Reviewer
 
-Reviewer skill for Rust PRs. Universal review framework at [`workflows/code-review.md`](../../workflows/code-review.md); full Rust-specific reference at [`languages/rust/reviewer.md`](../../languages/rust/reviewer.md).
+Reviewer skill for Rust PRs. Universal review framework at [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md); full Rust-specific reference at [`languages/rust/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/reviewer.md).
 
 ## Severity tier
 
@@ -96,9 +96,9 @@ The reviewer skill refuses to review and escalates if:
 
 ## Related
 
-- Full reference: [`languages/rust/reviewer.md`](../../languages/rust/reviewer.md)
-- Gotchas: [`languages/rust/gotchas.md`](../../languages/rust/gotchas.md)
-- Universal review: [`workflows/code-review.md`](../../workflows/code-review.md)
+- Full reference: [`languages/rust/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/reviewer.md)
+- Gotchas: [`languages/rust/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/gotchas.md)
+- Universal review: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
 - Sister roles: `chainsafe-rust-architect`, `chainsafe-rust-developer`
 - Forest AI policy: https://github.com/ChainSafe/forest/blob/main/AI_POLICY.md
 - Upstream: [Effective Rust](https://effective-rust.com/) · [The Rust Book](https://doc.rust-lang.org/book/)

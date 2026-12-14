@@ -9,7 +9,7 @@ metadata:
 
 # PR Authoring
 
-How to open and shepherd a PR at ChainSafe. Language-agnostic; language-specific reviewer surface is in the language skills. Full reference: [`workflows/pr-authoring.md`](../../workflows/pr-authoring.md).
+How to open and shepherd a PR at ChainSafe. Language-agnostic; language-specific reviewer surface is in the language skills. Full reference: [`workflows/pr-authoring.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/pr-authoring.md).
 
 ## Branching
 
@@ -21,7 +21,7 @@ For any substantive code change, the canonical workflow is the `chainsafe-resear
 
 When the PR author is an agent, the skill is loaded and followed. When human, the same shape applies — research artifact when context is non-obvious, plan when work touches more than one file, accept annotation, then commit code.
 
-Work large enough to need a plan is decomposed into epic → milestones → bite-sized issues before implementation starts (see [`workflows/work-decomposition.md`](../../workflows/work-decomposition.md)). A PR can only be as small as the issue behind it.
+Work large enough to need a plan is decomposed into epic → milestones → bite-sized issues before implementation starts (see [`workflows/work-decomposition.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/work-decomposition.md)). A PR can only be as small as the issue behind it.
 
 ## Small, focused, self-contained
 
@@ -40,7 +40,7 @@ The standard is reviewability, not a line count — can one reviewer hold the wh
 - **Stop before opening it.** An oversized PR that is already open has already spent the reviewer's attention.
 - **Propose the split first.** Name the issue-sized PRs the work could become.
 - **If it truly cannot split, get explicit operator approval and record it** in the PR description: `Oversized PR approved by @operator: <reason>.` Verbal approval still gets written into the PR.
-- **Agents never self-approve.** This is [gate §10](../../operating-model/gates-and-escalation.md#10-oversized-or-multi-concern-changes). A diff that outgrows its approved plan slice stops and asks — even when every file touched was in scope.
+- **Agents never self-approve.** This is [gate §10](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#10-oversized-or-multi-concern-changes). A diff that outgrows its approved plan slice stops and asks — even when every file touched was in scope.
 
 ## PR description required fields
 
@@ -55,7 +55,7 @@ The standard is reviewability, not a line count — can one reviewer hold the wh
 - **AI-generated declaration.** If an agent drafted substantive portion, say so. "Drafted by Claude Code following `chainsafe-research-plan-implement`; reviewed by @author" works.
 - **Link to the plan artifact** (research.md, plan.md) so reviewers see what the operator approved.
 - **Assumption surfacing** — non-obvious assumptions the agent made without explicit operator confirmation, called out for review.
-- **Scope drift flags** — any file touched that wasn't in the original ticket scope, named with a one-line reason. This is the [scope-discipline invariant](../../invariants/agent-era-invariants.md#1-no-silent-edits-outside-the-operator-named-scope) made visible.
+- **Scope drift flags** — any file touched that wasn't in the original ticket scope, named with a one-line reason. This is the [scope-discipline invariant](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/agent-era-invariants.md#1-no-silent-edits-outside-the-operator-named-scope) made visible.
 
 ## Commits
 
@@ -88,8 +88,8 @@ The standard is reviewability, not a line count — can one reviewer hold the wh
 
 ## Related
 
-- Full reference: [`workflows/pr-authoring.md`](../../workflows/pr-authoring.md)
-- Decomposition: [`workflows/work-decomposition.md`](../../workflows/work-decomposition.md) — epic / milestone / bite-sized issue breakdown
+- Full reference: [`workflows/pr-authoring.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/pr-authoring.md)
+- Decomposition: [`workflows/work-decomposition.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/work-decomposition.md) — epic / milestone / bite-sized issue breakdown
 - The workflow itself: `chainsafe-research-plan-implement`
 - Counterpart skill: `chainsafe-code-review`
-- Invariants: [`invariants/agent-era-invariants.md`](../../invariants/agent-era-invariants.md) (especially §1, §8)
+- Invariants: [`invariants/agent-era-invariants.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/agent-era-invariants.md) (especially §1, §8)

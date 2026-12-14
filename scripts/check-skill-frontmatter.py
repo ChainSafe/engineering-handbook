@@ -21,6 +21,10 @@ Checks, per skill:
   - description: non-empty string, at most 1024 chars, no angle brackets.
   - compatibility: at most 500 chars, if present.
   - metadata: a flat mapping of scalar values, if present.
+  - The body links nothing outside the skill directory by relative path. An
+    installed skill (~/.claude/skills, a plugin, claude.ai) has no handbook
+    around it, so `../../workflows/x.md` dead-ends. Link handbook pages by
+    absolute raw URL instead; files inside the skill dir may stay relative.
 
 Run from anywhere:
   python3 scripts/check-skill-frontmatter.py
@@ -46,6 +50,9 @@ MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_COMPATIBILITY = 500
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---(?:\n|\Z)", re.DOTALL)
+# Inline links `](../x)` and reference definitions `[id]: ../x` that climb out
+# of the skill directory.
+ESCAPING_LINK_RE = re.compile(r"(?:\]\(|^\s*\[[^\]]+\]:\s*)<?(\.\./[^)\s>]*)", re.MULTILINE)
 
 
 def check(skill_md: Path) -> list[str]:
@@ -112,6 +119,14 @@ def check(skill_md: Path) -> list[str]:
             if nested:
                 errors.append(f"metadata values must be scalars; nested: {', '.join(nested)}")
 
+    body = text[match.end():]
+    for link in ESCAPING_LINK_RE.finditer(body):
+        line = text.count("\n", 0, match.end() + link.start()) + 1
+        errors.append(
+            f"line {line}: relative link '{link.group(1)}' leaves the skill directory; "
+            "use https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/<path>"
+        )
+
     return errors
 
 
@@ -129,7 +144,7 @@ def main() -> int:
             failed = 1
 
     if not failed:
-        print(f"OK: {len(skill_files)} skills, all with portable, valid frontmatter.")
+        print(f"OK: {len(skill_files)} skills, all with portable frontmatter and self-contained links.")
     return failed
 
 

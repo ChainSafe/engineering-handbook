@@ -11,7 +11,7 @@ metadata:
 
 # Rust Architect
 
-Use this when designing Rust systems at ChainSafe — Forest-shaped work or any Rust crate/library/binary. Full reference: [`languages/rust/architect.md`](../../languages/rust/architect.md).
+Use this when designing Rust systems at ChainSafe — Forest-shaped work or any Rust crate/library/binary. Full reference: [`languages/rust/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/architect.md).
 
 ## Key Rust-specific decisions
 
@@ -89,8 +89,8 @@ Forest carries [`AI_POLICY.md`](https://github.com/ChainSafe/forest/blob/main/AI
 
 ## Related
 
-- Full reference: [`languages/rust/architect.md`](../../languages/rust/architect.md)
+- Full reference: [`languages/rust/architect.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/architect.md)
 - Sister roles: `chainsafe-rust-developer`, `chainsafe-rust-reviewer`
-- Framework: [`invariants/invariants-framework.md`](../../invariants/invariants-framework.md)
+- Framework: [`invariants/invariants-framework.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/invariants-framework.md)
 - Workflow: `chainsafe-research-plan-implement`
 - Upstream: [Effective Rust](https://effective-rust.com/) · [The Rust Book](https://doc.rust-lang.org/book/)

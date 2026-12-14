@@ -11,7 +11,7 @@ metadata:
 
 # TypeScript Developer
 
-Idiomatic TypeScript at ChainSafe. Full reference: [`languages/typescript/developer.md`](../../languages/typescript/developer.md).
+Idiomatic TypeScript at ChainSafe. Full reference: [`languages/typescript/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/developer.md).
 
 ## Tooling baselines
 
@@ -116,8 +116,8 @@ Template: https://github.com/ChainSafe/yarn-workspaces-typescript-template.
 
 ## Related
 
-- Full reference: [`languages/typescript/developer.md`](../../languages/typescript/developer.md)
-- Idioms: [`languages/typescript/idioms.md`](../../languages/typescript/idioms.md)
-- Gotchas: [`languages/typescript/gotchas.md`](../../languages/typescript/gotchas.md)
+- Full reference: [`languages/typescript/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/developer.md)
+- Idioms: [`languages/typescript/idioms.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/idioms.md)
+- Gotchas: [`languages/typescript/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/gotchas.md)
 - Sister roles: `chainsafe-typescript-architect`, `chainsafe-typescript-reviewer`
 - Shared ESLint config: https://github.com/ChainSafe/eslint-config

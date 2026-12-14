@@ -11,7 +11,7 @@ metadata:
 
 # Solidity Developer
 
-Idiomatic Solidity at ChainSafe. Reviewer is **HARD FAIL** tier; this skill teaches you to stay out of HARD-FAIL territory. Full reference: [`languages/solidity/developer.md`](../../languages/solidity/developer.md).
+Idiomatic Solidity at ChainSafe. Reviewer is **HARD FAIL** tier; this skill teaches you to stay out of HARD-FAIL territory. Full reference: [`languages/solidity/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/developer.md).
 
 ## Tooling baselines
 
@@ -139,7 +139,7 @@ Coverage via `forge coverage`. Security-critical code: 100% line coverage is nec
 
 ## Related
 
-- Full reference: [`languages/solidity/developer.md`](../../languages/solidity/developer.md)
-- Idioms: [`languages/solidity/idioms.md`](../../languages/solidity/idioms.md)
-- Gotchas: [`languages/solidity/gotchas.md`](../../languages/solidity/gotchas.md)
+- Full reference: [`languages/solidity/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/developer.md)
+- Idioms: [`languages/solidity/idioms.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/idioms.md)
+- Gotchas: [`languages/solidity/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/gotchas.md)
 - Sister roles: `chainsafe-solidity-architect`, `chainsafe-solidity-reviewer` (HARD FAIL tier)
