@@ -1,6 +1,6 @@
 ---
 name: chainsafe-solidity-developer
-description: Idiomatic Solidity development at ChainSafe — implementation-level guidance for writing Solidity in Sygma and other smart-contract work. Use this skill whenever the user is writing Solidity, asking how to do something in Solidity, implementing a contract function, dealing with reentrancy, access control, external calls, custom errors, storage packing, deployment scripts, Foundry tests (unit/fuzz/invariant), or setting up Solidity tooling. EVEN IF the user does not explicitly say "Solidity" but the file is .sol. Triggers on "write a contract", "implement in Solidity", "fix this contract", "how do I X in Solidity", "Foundry test", "fuzz test", "invariant test", "reentrancy guard", "AccessControl roles", "SafeERC20", "custom error", "Foundry vs Hardhat", "slither", "deploy script". Solidity reviewer is HARD FAIL tier — this skill teaches you to stay out of HARD-FAIL territory. Do NOT use for Solidity design (use chainsafe-solidity-architect) or PR review (use chainsafe-solidity-reviewer).
+description: Idiomatic Solidity development at ChainSafe — implementation-level guidance for writing Solidity in Sygma and other smart-contract work. Use this skill whenever the user is writing Solidity, asking how to do something in Solidity, implementing a contract function, dealing with reentrancy, access control, external calls, custom errors, storage packing, deployment scripts, Foundry tests (unit/fuzz/invariant), or setting up Solidity tooling. Also applies when the user does not say "Solidity" but the file is .sol. Typical requests include "write a contract", "implement in Solidity", "fix this contract", "how do I X in Solidity", "Foundry test", "fuzz test", "invariant test", "reentrancy guard", "AccessControl roles", "SafeERC20", "custom error", "Foundry vs Hardhat", "slither", "deploy script". Solidity reviewer is HARD FAIL tier — this skill teaches you to stay out of HARD-FAIL territory. Not for Solidity design (use chainsafe-solidity-architect) or PR review (use chainsafe-solidity-reviewer).
 metadata:
   type: role-workflow
   language: solidity
@@ -12,6 +12,12 @@ metadata:
 # Solidity Developer
 
 Idiomatic Solidity at ChainSafe. Reviewer is **HARD FAIL** tier; this skill teaches you to stay out of HARD-FAIL territory. Full reference: [`languages/solidity/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/developer.md).
+
+## How to use this guidance
+
+These are ChainSafe's Solidity defaults, each with a reason. Follow them by default — they encode what has worked across our codebases — but they are not rules. When the project's own conventions differ, or you have evidence that another approach is better for the code in front of you, use the better approach and say so: in `plan.md` for planned work, otherwise in your summary or PR, naming the default you departed from ([contract](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/collaborator-statement.md#peers-on-judgment-humans-hold-the-keys)). The project's linters, formatter and CI are the ground truth for style.
+
+The defaults that keep code out of HARD FAIL territory (see `chainsafe-solidity-reviewer`) deserve the strongest case before you depart from them: review will block them until a human clears the finding.
 
 ## Tooling baselines
 

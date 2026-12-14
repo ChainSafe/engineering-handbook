@@ -1,6 +1,6 @@
 ---
 name: chainsafe-typescript-developer
-description: Idiomatic TypeScript development at ChainSafe — implementation-level guidance for writing TS in Lodestar, web3.js, ssz, bls, filsnap, and other TS projects. Use this skill whenever the user is writing TypeScript, asking how to do something in TS, debugging TS, picking between TS patterns, handling type narrowing, working with async/promises, configuring tsconfig or ESLint, setting up Yarn 3 workspaces, writing tests, or publishing npm packages. EVEN IF the user does not explicitly say "TypeScript" but the file is .ts or .tsx. Triggers on "write a TS function", "implement in TypeScript", "fix this TS", "how do I X in TS", "tsconfig strict", "ESLint config", "Yarn workspaces", "discriminated union", "branded type", "narrow this type", "type guard", "async pattern", "Promise.all", "AbortSignal", "Vitest", "publish to npm". Do NOT use for TypeScript architectural design (use chainsafe-typescript-architect) or TS PR review (use chainsafe-typescript-reviewer).
+description: Idiomatic TypeScript development at ChainSafe — implementation-level guidance for writing TS in Lodestar, web3.js, ssz, bls, filsnap, and other TS projects. Use this skill whenever the user is writing TypeScript, asking how to do something in TS, debugging TS, picking between TS patterns, handling type narrowing, working with async/promises, configuring tsconfig or ESLint, setting up Yarn 3 workspaces, writing tests, or publishing npm packages. Also applies when the user does not say "TypeScript" but the file is .ts or .tsx. Typical requests include "write a TS function", "implement in TypeScript", "fix this TS", "how do I X in TS", "tsconfig strict", "ESLint config", "Yarn workspaces", "discriminated union", "branded type", "narrow this type", "type guard", "async pattern", "Promise.all", "AbortSignal", "Vitest", "publish to npm". Not for TypeScript architectural design (use chainsafe-typescript-architect) or TS PR review (use chainsafe-typescript-reviewer).
 metadata:
   type: role-workflow
   language: typescript
@@ -12,6 +12,10 @@ metadata:
 # TypeScript Developer
 
 Idiomatic TypeScript at ChainSafe. Full reference: [`languages/typescript/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/developer.md).
+
+## How to use this guidance
+
+These are ChainSafe's TypeScript defaults, each with a reason. Follow them by default — they encode what has worked across our codebases — but they are not rules. When the project's own conventions differ, or you have evidence that another approach is better for the code in front of you, use the better approach and say so: in `plan.md` for planned work, otherwise in your summary or PR, naming the default you departed from ([contract](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/collaborator-statement.md#peers-on-judgment-humans-hold-the-keys)). The project's linters, formatter and CI are the ground truth for style.
 
 ## Tooling baselines
 

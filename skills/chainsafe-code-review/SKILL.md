@@ -1,6 +1,6 @@
 ---
 name: chainsafe-code-review
-description: Universal code-review framework at ChainSafe — language-agnostic principles plus the two reviewer modes (operator-reviewing-agent and agent-reviewing-PR). Use this skill whenever the user is reviewing a PR, asking for a code review, checking how to review, deciding what to flag vs fix, or handling a review disagreement. EVEN IF the user does not explicitly ask for "review" — triggers on "look at this PR", "check this diff", "what should I look for in this PR", "is this code OK", "how do I review", "approve this PR", "block this PR", "review disagreement", "review comments", "nit prefix", "should I flag this". For language-specific review (Go, Rust, TypeScript, Solidity), additionally load the corresponding language reviewer skill (chainsafe-go-reviewer, chainsafe-rust-reviewer, and so on). For PR authoring (outgoing), use chainsafe-pr-author.
+description: Universal code-review framework at ChainSafe — language-agnostic principles plus the two reviewer modes (operator-reviewing-agent and agent-reviewing-PR). Use this skill whenever the user is reviewing a PR, asking for a code review, checking how to review, deciding what to flag vs fix, or handling a review disagreement. Also applies when the user does not ask for "review", for example "look at this PR", "check this diff", "what should I look for in this PR", "is this code OK", "how do I review", "approve this PR", "block this PR", "review disagreement", "review comments", "nit prefix", "should I flag this". For language-specific review (Go, Rust, TypeScript, Solidity), additionally load the corresponding language reviewer skill (chainsafe-go-reviewer, chainsafe-rust-reviewer, and so on). For PR authoring (outgoing), use chainsafe-pr-author.
 metadata:
   type: workflow
   source: workflows/code-review.md
@@ -10,6 +10,10 @@ metadata:
 # Code Review
 
 Universal review framework at ChainSafe. Two reviewer modes; language-specific surface lives in the language reviewer skills. Full reference: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md).
+
+## How to use this skill
+
+These are ChainSafe's review defaults. Reviewer and author — human or agent — are peers: a comment carries weight because of its evidence, not because a rule or a role says so. When you and the author disagree, state both positions and what would settle them; if it does not converge, the operator decides and the reasoning is recorded on the PR ([contract](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/collaborator-statement.md#peers-on-judgment-humans-hold-the-keys)). The fixed lines are the [gates](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md) and HARD FAIL checks, which a human clears.
 
 ## Universal principles
 

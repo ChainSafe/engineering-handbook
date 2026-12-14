@@ -1,6 +1,6 @@
 ---
 name: chainsafe-zig-reviewer
-description: Language-specific PR review for Zig code at ChainSafe (lodestar-z — consensus-critical Zig for SSZ, hashTreeRoot, Merkleization, hashing). Use this skill whenever the user is reviewing a Zig PR, asking for Zig code review, checking Zig for common mistakes, verifying a Zig diff against ChainSafe conventions, looking for allocator/leak issues, missing defer/errdefer, swallowed errors, undefined behavior, unjustified @setRuntimeSafety(false) or @ptrCast, integer-overflow bugs, or consensus-correctness gaps. EVEN IF the user does not explicitly ask for "Zig review" — triggers on "review this Zig PR", "is this Zig correct", "check this Zig function", "review the diff", "memory leak review", "undefined behavior check", "SSZ correctness", "allocator review". Findings emit at SOFT WARNING by default; memory-safety/UB and consensus-correctness paths promote to near-HARD-FAIL scrutiny. Do NOT use for Zig design (use chainsafe-zig-architect) or Zig implementation guidance (use chainsafe-zig-developer).
+description: Language-specific PR review for Zig code at ChainSafe (lodestar-z — consensus-critical Zig for SSZ, hashTreeRoot, Merkleization, hashing). Use this skill whenever the user is reviewing a Zig PR, asking for Zig code review, checking Zig for common mistakes, verifying a Zig diff against ChainSafe conventions, looking for allocator/leak issues, missing defer/errdefer, swallowed errors, undefined behavior, unjustified @setRuntimeSafety(false) or @ptrCast, integer-overflow bugs, or consensus-correctness gaps. Also applies when the user does not ask for "Zig review", for example "review this Zig PR", "is this Zig correct", "check this Zig function", "review the diff", "memory leak review", "undefined behavior check", "SSZ correctness", "allocator review". Findings emit at SOFT WARNING by default; memory-safety/UB and consensus-correctness paths promote to near-HARD-FAIL scrutiny. Not for Zig design (use chainsafe-zig-architect) or Zig implementation guidance (use chainsafe-zig-developer).
 metadata:
   type: role-workflow
   language: zig
@@ -13,6 +13,12 @@ metadata:
 # Zig Reviewer
 
 Reviewer skill for Zig PRs. Universal review framework at [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md); full Zig-specific reference at [`languages/zig/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/reviewer.md).
+
+## How to use this checklist
+
+The checks below are what ChainSafe has learned to look for in Zig — prompts for judgment, not patterns to match. Report a finding when you can say what goes wrong and where. A departure from a ChainSafe default that the author justified, or that this code clearly calls for, is not a finding; if the guideline itself looks wrong for this code, say that too — reviewers and authors are peers, and evidence settles disagreements ([contract](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/collaborator-statement.md#peers-on-judgment-humans-hold-the-keys)).
+
+Findings are SOFT WARNING by default: you report, the operator decides. The paths marked below for near-HARD-FAIL scrutiny deserve the extra rigor.
 
 ## Severity tier
 
