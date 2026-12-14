@@ -91,17 +91,24 @@ A merged Daml PR for production work should be audit-ready:
 - [ ] Coverage threshold met (project-specific).
 - [ ] If Canton-deployed: deployment script and domain-governance coordination.
 
-## Refusal
+## Verify by running
 
-The reviewer skill refuses to review and escalates if:
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or package scripts take precedence over this list:
 
-- The diff contains non-Daml code (use the right reviewer skill for it).
-- The PR description doesn't name the threat model.
-- The PR changes a deployed template without an upgrade strategy (`upgrades:` plus upgrade checks in CI, or a documented migration).
-- The PR widens an observer set without an inline justification.
-- The PR changes a signatory set without an explicit security review.
+- the project's Daml Script tests (`daml test`, or the `dpm` equivalent the project uses)
+- `dpm upgrade-check` and the tests that exercise v1 contracts under v2, for any change to a deployed template
+- the [`canton-ci`](https://github.com/ChainSafe/canton-ci) checks the repo runs
 
-Escalate to a Daml CODEOWNER and the curator.
+Report what ran and what it returned. If you could not run something (no toolchain, no network, no permission), say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config** (CI, docs, build files): not a reason to stop. Review the Daml files; route the rest to the matching reviewer skill or `chainsafe-code-review`.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
+- **No threat model in the PR description:** review what the code shows, mark the review incomplete for audit-readiness, and ask for it.
+- **A deployed template changed without an upgrade strategy, an observer set widened without justification, or a signatory set changed without a security review:** HARD FAIL findings, not reasons to refuse. Report them and escalate to a Daml CODEOWNER.
 
 ## Override mechanics
 

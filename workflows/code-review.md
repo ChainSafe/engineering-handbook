@@ -10,7 +10,7 @@ These apply to either reviewer mode.
 
 - **Approve when the change improves overall code health.** "Perfect" isn't the bar. Forward progress against current quality is.
 - **Technical facts and data overrule opinions and personal preferences.** If two designs are equally valid, respect the author's choice.
-- **Authority ladder:** style guide > current codebase conventions > author preference. When the current codebase conflicts with the style guide, defer to the team's documented strategy.
+- **Evidence first, then convention.** Where the question is taste rather than evidence: established codebase conventions beat personal preference, and the style guide is the default when the codebase is silent; when the codebase and the style guide conflict, follow the team's documented strategy. None of these outranks a demonstrated failure — or a demonstrated better approach. Reviewer and author are peers; see the [collaborator contract](../operating-model/collaborator-statement.md#peers-on-judgment-humans-hold-the-keys).
 - **Prefix nits.** Comments that are preference, taste, or teaching get prefixed `nit:` so the author knows they can ignore them.
 - **Note the good things.** Reviews skewed toward only-mistakes train authors to be defensive. Call out what worked, with why.
 
@@ -63,6 +63,9 @@ Most ChainSafe PRs in the v2 era have an agent in the author chair. The operator
 - **Test theatre.** Tests that exercise the code without actually checking behavior — e.g., asserting that a function was called rather than asserting on its effect. Read the test bodies, not just the test names.
 - **Type laxity.** `any`, `unknown`, untyped returns, missing error handling. The agent may have taken shortcuts the operator didn't authorize.
 - **Undeclared operational contract.** A diff that adds or changes env vars, config keys, secrets, schema/migrations, ports, or a public signature without a matching **Operational impact** declaration. This is the change that becomes Infra's problem later — [Engineering Invariant 8](../invariants/engineering-invariants.md#8-a-change-carries-its-operational-contract).
+- **Unflagged departures.** A departure from a handbook guideline is fine when it is named and argued (in `plan.md` or the PR); a silent one is a finding.
+
+When you challenge the agent's work, expect a peer's answer: it defends what it can support with evidence and concedes what it can't. An agent that reverses itself on tone alone, or digs in without evidence, is failing the contract either way.
 
 ### When to demand a re-plan vs. accept
 
@@ -86,10 +89,23 @@ Agents can be effective code reviewers when configured well. The shape:
 - Confirm an oversized PR carries a recorded operator approval; flag its absence as a [gate §10](../operating-model/gates-and-escalation.md#10-oversized-or-multi-concern-changes) finding.
 - Run lint/type-check/test against the branch; report failures.
 - Diff against the linked plan or spec; flag deviations.
-- Apply the relevant language reviewer skill (when one exists in [`../languages/<lang>/reviewer.md`](../languages/)).
+- Apply the language reviewer for each language in the diff (when one exists in [`../languages/<lang>/reviewer.md`](../languages/)).
 - Check for the PR-description completeness (what changed, why, acceptance criteria, **operational impact**, AI declaration if applicable, scope drift flags). Flag env-var / config / schema / public-signature changes that aren't declared.
 - Verify references are real (no fabricated imports, function names, or handbook links).
 - Flag missing or thin commit messages.
+
+### Reason about the change, don't match patterns
+
+Checklists say where to look; they don't say what is wrong. A finding is worth raising when you can show what goes wrong.
+
+1. **Start from intent.** What is this change for — the PR description, the linked issue or plan? Does it actually solve that problem, and is there a simpler change that would? Questioning the premise is part of the review.
+2. **Run, don't eyeball.** Build, test, lint and type-check the branch with the project's own commands (its CI workflow or Makefile), plus what the language reviewer skill lists. A failure you ran beats a failure you imagined. If you could not run something, say so — the review is then read-only.
+3. **Look for how it breaks.** For each changed path: which inputs, states, orderings or concurrent interleavings make it misbehave? For security-critical code, how would an adversary use it?
+4. **Give evidence for every finding:** where (`file:line`), the concrete failure (this input or state → this wrong result), the severity, and your confidence — *verified* (you ran it), *traced* (you followed the code), or *suspected* (phrase it as a question).
+5. **Try to disprove each finding before reporting it.** Read the callers, the tests, the code that might already handle the case. Drop what does not survive. A few true findings beat many plausible ones.
+6. **Treat guidelines as context, not as the argument.** "The handbook prefers X" explains why you looked; the failure scenario is the argument. A departure the author justified, with no failure scenario, is a note or a `nit:` at most — and if the guideline is what's wrong for this code, say so.
+7. **Review with fresh eyes.** If this session wrote or planned the code, review it from a fresh context — a sub-agent given only the diff, the PR description and the relevant skills, not your reasoning — because a reviewer who shares the author's assumptions misses the same things. In Claude Code, the built-in `/code-review` (and `/security-review` for security-critical code) can do the bug hunt; apply ChainSafe's severity tiers, HARD FAIL rules and override mechanics to what it finds.
+8. **Hold findings on evidence, in both directions.** If the author or operator pushes back without new evidence, keep the finding and restate the failure scenario. If they show you are wrong, withdraw it and say what changed your mind. "Just LGTM it" is not evidence.
 
 ### What to flag vs. what to fix in place
 
@@ -104,15 +120,15 @@ Agents can be effective code reviewers when configured well. The shape:
 - Use `nit:` for taste-level comments so the author can ignore them.
 - Avoid "you" framing for design comments; use "this function" / "this approach." Keeps the focus on the code.
 
-### When the agent refuses to review
+### When the review is incomplete
 
-The agent escalates rather than reviewing if:
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](../operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
 
-- The diff contains HARD FAIL findings the agent can't evaluate (a Solidity reviewer skill HARD FAIL on a Daml PR would be a mismatched tool, etc.).
-- The PR description is missing entirely — there is nothing to review against.
-- The diff touches code the agent has been told not to operate on for this session (out-of-scope repo, sensitive file path).
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for the description.
+- **A HARD FAIL check you can't evaluate** (missing toolchain, unfamiliar domain): say so, review the rest, and mark the review incomplete so a human picks up that part.
+- **Several languages in the diff:** load the reviewer skill for each; route files no skill covers to the universal principles here.
 
-In each case the agent surfaces the reason and asks the operator to either expand scope, get a human reviewer, or close the PR.
+When a part of the review is left to a human, the agent says so and asks the operator to expand scope, bring in a human reviewer, or close the PR.
 
 ## When reviews go wrong
 

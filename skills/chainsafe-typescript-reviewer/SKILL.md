@@ -83,14 +83,24 @@ Findings are SOFT WARNING: you report, the operator decides.
 - `@internal` JSDoc on tooling-exported items.
 - CHANGELOG entry in the same PR as breaking changes.
 
-## Refusal
+## Verify by running
 
-The reviewer skill refuses to review and escalates if:
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or package scripts take precedence over this list:
 
-- Non-TypeScript code in diff.
-- Empty PR description.
-- Out-of-session-scope code.
-- **No `strict: true` in tsconfig** — refuse and escalate. Type discipline is the foundation.
+- `yarn tsc --noEmit` (or the repo's equivalent)
+- `yarn lint`
+- `yarn test`
+- `yarn prettier --check` where the repo uses Prettier
+
+Report what ran and what it returned. If you could not run something (no toolchain, no network, no permission), say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config** (CI, docs, build files): not a reason to stop. Review the TypeScript files; route the rest to the matching reviewer skill or `chainsafe-code-review`.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
+- **No `strict: true` in `tsconfig`:** a finding, not a reason to refuse. Report it, flag it to a TypeScript CODEOWNER, and say how it limits this review — non-strict mode hides a large share of type bugs.
 
 ## Phrasing
 

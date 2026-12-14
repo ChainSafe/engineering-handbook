@@ -19,7 +19,7 @@ These are ChainSafe's review defaults. Reviewer and author — human or agent �
 
 - **Approve when the change improves overall code health.** "Perfect" isn't the bar. Forward progress against current quality is.
 - **Technical facts and data overrule opinions and personal preferences.** If two designs are equally valid, respect the author's choice.
-- **Authority ladder:** style guide > current codebase conventions > author preference.
+- **Evidence first, then convention.** Where the question is taste rather than evidence: established codebase conventions beat personal preference, and the style guide is the default when the codebase is silent. None of these outranks a demonstrated failure — or a demonstrated better approach.
 - **Prefix nits.** Taste/preference/teaching comments get `nit:` prefix so author knows they can ignore.
 - **Note the good things.** Reviews skewed toward only-mistakes train authors to be defensive.
 
@@ -64,6 +64,9 @@ Most ChainSafe PRs in the v2 era have an agent in the author chair. What to veri
 - **Test theatre.** Tests asserting "function was called" rather than its effect. Read test bodies.
 - **Type laxity.** `any`, `unknown`, untyped returns, missing error handling.
 - **Undeclared operational contract.** Env vars, config, secrets, schema/migrations, ports, or a public signature changed without an Operational impact declaration — the change that becomes Infra's problem later (Engineering Invariant 8).
+- **Unflagged departures.** A departure from a handbook guideline is fine when it is named and argued (in `plan.md` or the PR); a silent one is a finding.
+
+When you challenge the agent's work, expect a peer's answer: it defends what it can support with evidence and concedes what it can't. An agent that reverses itself on tone alone, or digs in without evidence, is failing the contract either way.
 
 ### When to demand re-plan vs accept vs reject
 
@@ -85,10 +88,23 @@ Most ChainSafe PRs in the v2 era have an agent in the author chair. What to veri
 - Confirm an oversized PR carries a recorded operator approval; flag its absence as a gate §10 finding.
 - Run lint/type-check/test against the branch; report failures.
 - Diff against the linked plan or spec; flag deviations.
-- Apply the relevant language reviewer skill (chainsafe-<lang>-reviewer).
+- Apply the language reviewer skill for each language in the diff (`chainsafe-go-reviewer`, `chainsafe-daml-reviewer`, and so on).
 - Check PR-description completeness (what/why/acceptance/**operational impact**/AI declaration/scope flags); flag undeclared env-var / config / schema / public-signature changes.
 - Verify references are real.
 - Flag missing or thin commit messages.
+
+### Reason about the change, don't match patterns
+
+Checklists say where to look; they don't say what is wrong. A finding is worth raising when you can show what goes wrong.
+
+1. **Start from intent.** What is this change for — the PR description, the linked issue or plan? Does it actually solve that problem, and is there a simpler change that would? Questioning the premise is part of the review.
+2. **Run, don't eyeball.** Build, test, lint and type-check the branch with the project's own commands (its CI workflow or Makefile), plus what the language reviewer skill lists. A failure you ran beats a failure you imagined. If you could not run something, say so — the review is then read-only.
+3. **Look for how it breaks.** For each changed path: which inputs, states, orderings or concurrent interleavings make it misbehave? For security-critical code, how would an adversary use it?
+4. **Give evidence for every finding:** where (`file:line`), the concrete failure (this input or state → this wrong result), the severity, and your confidence — *verified* (you ran it), *traced* (you followed the code), or *suspected* (phrase it as a question).
+5. **Try to disprove each finding before reporting it.** Read the callers, the tests, the code that might already handle the case. Drop what does not survive. A few true findings beat many plausible ones.
+6. **Treat guidelines as context, not as the argument.** "The handbook prefers X" explains why you looked; the failure scenario is the argument. A departure the author justified, with no failure scenario, is a note or a `nit:` at most — and if the guideline is what's wrong for this code, say so.
+7. **Review with fresh eyes.** If this session wrote or planned the code, review it from a fresh context — a sub-agent given only the diff, the PR description and the relevant skills, not your reasoning — because a reviewer who shares the author's assumptions misses the same things. In Claude Code, the built-in `/code-review` (and `/security-review` for security-critical code) can do the bug hunt; apply ChainSafe's severity tiers, HARD FAIL rules and override mechanics to what it finds.
+8. **Hold findings on evidence, in both directions.** If the author or operator pushes back without new evidence, keep the finding and restate the failure scenario. If they show you are wrong, withdraw it and say what changed your mind. "Just LGTM it" is not evidence.
 
 ### Flag vs fix in place
 
@@ -103,13 +119,13 @@ Most ChainSafe PRs in the v2 era have an agent in the author chair. What to veri
 - Use `nit:` for taste-level.
 - Avoid "you" framing for design comments.
 
-### When the agent refuses to review
+### When the review is incomplete
 
-Escalate rather than reviewing if:
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
 
-- HARD FAIL findings the agent can't evaluate (mismatched tool).
-- PR description missing — nothing to review against.
-- Diff touches code the agent has been told not to operate on.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for the description.
+- **A HARD FAIL check you can't evaluate** (missing toolchain, unfamiliar domain): say so, review the rest, and mark the review incomplete so a human picks up that part.
+- **Several languages in the diff:** load the reviewer skill for each; route files no skill covers to the universal principles here.
 
 ## When reviews go wrong
 
