@@ -141,7 +141,7 @@ When a task matches a packaged skill in [`skills/`](../skills/), prefer the skil
 | Work shape | Skill |
 |---|---|
 | Any non-trivial code change | [`chainsafe-research-plan-implement`](../skills/chainsafe-research-plan-implement/SKILL.md) |
-| Language-specific architecture, development, or review | The matching `chainsafe-<lang>-{architect,developer,reviewer}` skill |
+| Language-specific architecture, development, or review | `chainsafe-<lang>` for design and implementation; `chainsafe-<lang>-reviewer` for review |
 | Authoring or editing a Claude skill | Anthropic's `skill-creator` |
 
 When no skill matches, work from first principles using the Collaborator Contract.

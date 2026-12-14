@@ -170,7 +170,7 @@ When the human approves the plan, execute everything in one continuous run:
 | "Mark it as completed in the plan document" | The plan is the source of truth for progress |
 | "Do not stop until all tasks and phases are completed" | Don't pause for confirmation mid-flow — the one exception is a plan that turns out to be wrong (below) |
 | "Do not add unnecessary comments or docs" | Keep the code clean |
-| "Follow the strictness rules of the language skill" | Strict typing and error discipline per language — no `any` in TypeScript, no unjustified `unwrap` in Rust, and so on. The matching `chainsafe-*-developer` skill holds the rules |
+| "Follow the strictness rules of the language skill" | Strict typing and error discipline per language — no `any` in TypeScript, no unjustified `unwrap` in Rust, and so on. The matching `chainsafe-<lang>` skill holds the rules |
 | "Run its verification command" | Every task ends on a pass/fail signal; problems are caught where they were introduced |
 
 Where the operator has set them up, hooks make verification deterministic rather than a matter of following instructions — for example a Claude Code `PostToolUse` hook that runs the formatter and typechecker after each edit, or a `Stop` hook that blocks finishing while tests fail. Hooks live in the operator's settings; the agent suggests them, it does not install them.
