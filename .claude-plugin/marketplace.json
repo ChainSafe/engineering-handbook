@@ -1,0 +1,40 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "chainsafe",
+  "description": "ChainSafe engineering skills from the ChainSafe Engineering Handbook.",
+  "owner": {
+    "name": "ChainSafe Systems",
+    "url": "https://github.com/ChainSafe"
+  },
+  "plugins": [
+    {
+      "name": "chainsafe-handbook",
+      "description": "ChainSafe engineering skills: research-plan-implement workflow, PR authoring, code review, and architect/developer/reviewer skills for Go, Rust, TypeScript, Solidity and Zig. Operator-first: plans are approved before code changes, and HARD FAIL reviewer findings are never bypassed by the agent.",
+      "author": {
+        "name": "ChainSafe Systems"
+      },
+      "homepage": "https://handbook.chainsafe.io",
+      "repository": "https://github.com/ChainSafe/engineering-handbook",
+      "license": "See LICENSE in the repository",
+      "category": "development",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./chainsafe-code-review",
+        "./chainsafe-daml-reviewer",
+        "./chainsafe-go",
+        "./chainsafe-go-reviewer",
+        "./chainsafe-pr-author",
+        "./chainsafe-research-plan-implement",
+        "./chainsafe-rust",
+        "./chainsafe-rust-reviewer",
+        "./chainsafe-solidity",
+        "./chainsafe-solidity-reviewer",
+        "./chainsafe-typescript",
+        "./chainsafe-typescript-reviewer",
+        "./chainsafe-zig",
+        "./chainsafe-zig-reviewer"
+      ]
+    }
+  ]
+}
