@@ -9,8 +9,8 @@ A runbook for running Anthropic's `skill-creator` description-optimization loop 
 The handbook's policy for this loop, in four points:
 
 - **Opt-in.** No skill in this repo is *required* to go through the loop. The lightweight "draft + self-check" approach is the floor for any skill; the loop is sharpening, not enforcement.
-- **Local-only.** The loop calls `claude -p` (real Anthropic API spend) and takes ~30–45 minutes per skill. It runs on the operator's machine, on demand. CI does not invoke it. PRs touching a SKILL.md description are not gated by it.
-- **Opus by default.** When you do run the loop, default to the most capable tier (`--model claude-opus-4-6` or current Opus generation). The per-skill quality gain is worth the extra cost on an opt-in run. Sonnet/Haiku overrides are available for cheaper iteration.
+- **Local-only.** The loop calls `claude -p` (real usage — see Prerequisites) and takes ~30–45 minutes per skill. It runs on the operator's machine, on demand. CI does not invoke it. PRs touching a SKILL.md description are not gated by it.
+- **Opus by default.** When you do run the loop, default to the Opus tier (`--model opus`). Use the alias, not a pinned model ID: `claude -p` resolves it to the current generation, so this page does not rot when a new Opus ships. The per-skill quality gain is worth the extra usage on an opt-in run. `sonnet` / `haiku` overrides are available for cheaper iteration.
 - **Non-deterministic, so re-run if outputs look off.** The optimizer is an LLM; the same input can produce different best-descriptions across runs. A single run is a draft, not an oracle.
 - **1024 characters is a hard ceiling.** Whatever the loop produces, the `description` that lands in `SKILL.md` must be ≤ 1024 characters. Over that, the skill fails to load — it goes silently missing, not loudly broken. This one *is* a CI gate ([`scripts/check-skill-descriptions.sh`](../scripts/check-skill-descriptions.sh)), unlike the loop itself.
 
@@ -29,13 +29,15 @@ If none of those apply, don't run it. The lightweight "draft + self-check" floor
 ## Prerequisites
 
 - **Claude Code installed** on your local machine with `claude -p` working (the loop calls it as a subprocess).
-- **An active Anthropic API key** or whatever auth your Claude Code uses — the loop will consume real tokens.
+- **Claude Code auth with headroom.** The loop runs on whatever auth your Claude Code uses. On a Team/Enterprise seat it draws from your seat allowance — a full run on Opus is a meaningful share of a Standard seat's weekly limit, so prefer running it from a Premium seat, or on Sonnet. On an API key it is billed per token. Either way, going past your allowance onto usage credits is a [cost gate](../operating-model/gates-and-escalation.md#7-cost-and-external-resource-creation); see [seat type and usage allowance](../operating-model/model-and-tool-selection.md#seat-type-and-usage-allowance).
 - **Local clone of `engineering-handbook` on the branch you want to update** (typically `main`, or the working branch your team designates).
-- **The skill-creator package available.** It's bundled with Claude Code; the script path is typically:
+- **The skill-creator package available.** It is no longer at a fixed path. Depending on how you got it, `run_loop.py` lives under one of:
   ```
-  ~/.claude/skills/skill-creator/scripts/run_loop.py
+  ~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/   # installed as a Claude Code plugin
+  ~/.claude/skills/synced/<id>/skill-creator/                                                        # synced from your claude.ai account
+  ~/.claude/skills/skill-creator/                                                                    # older manual install
   ```
-  Confirm with `find ~/.claude -name run_loop.py 2>/dev/null` if uncertain.
+  The wrapper script auto-detects any of these. Confirm with `find ~/.claude -name run_loop.py -path '*skill-creator*' 2>/dev/null`, and set `SKILL_CREATOR_DIR` to the directory above `scripts/` if detection picks the wrong copy.
 - **A defined skill to tune.** This runbook assumes a skill already exists in `skills/chainsafe-<name>/SKILL.md`.
 
 ## The flow
@@ -91,26 +93,26 @@ It resolves the eval set from `workflows/skill-description-tuning/<skill>.eval-s
 **What it runs under the hood** — the raw skill-creator invocation, if you'd rather drive it yourself:
 
 ```bash
-cd ~/.claude/skills/skill-creator   # so `python -m scripts.run_loop` resolves
+cd "$SKILL_CREATOR_DIR"   # the skill-creator directory; so `python -m scripts.run_loop` resolves
 python -m scripts.run_loop \
   --eval-set <path-to-eval-set.json> \
   --skill-path <path-to-handbook>/skills/chainsafe-<name> \
-  --model claude-opus-4-6 \
+  --model opus \
   --max-iterations 5 \
   --verbose
 ```
 
-(Replace `claude-opus-4-6` with the current Opus generation if it's been bumped — `claude-opus-4-7`, etc.)
+`--model` is passed straight through to `claude -p`, so any Claude Code model alias works.
 
 **Override flags worth knowing:**
 
 | Flag | Purpose | Default |
 |---|---|---|
-| `--model` | Which Claude model to use as the optimizer + triggering tester | `claude-opus-4-6` (ChainSafe default — Opus is the recommended tier when running the loop) |
+| `--model` | Which Claude model to use as the optimizer + triggering tester | `opus` (ChainSafe default — Opus is the recommended tier when running the loop) |
 | `--max-iterations` | How many improve-and-re-evaluate cycles | 5 (good default) |
 | `--verbose` | Print iteration progress to stdout | recommended on |
 
-**Cheaper iteration:** for experimental skills or rapid prototyping, override with `--model claude-sonnet-4-6` or `--model claude-haiku-4-5`. The quality of the resulting description will likely be worse, but the run is faster and cheaper. Document the model used in the PR that lands the resulting `best_description`.
+**Cheaper iteration:** for experimental skills or rapid prototyping, override with `--model sonnet` or `--model haiku`. The quality of the resulting description will likely be worse, but the run is faster and uses less allowance. Record the model generation the alias resolved to (shown by `/model` in Claude Code) in the PR that lands the resulting `best_description`.
 
 **Wall-clock expectation:** ~30–45 minutes on Opus, ~15–25 minutes on Sonnet, ~10 minutes on Haiku. The loop runs each query 3× per iteration for stable trigger-rate measurement, which is most of the time.
 
