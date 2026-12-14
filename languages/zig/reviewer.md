@@ -65,12 +65,24 @@ These mirror how Rust's `unsafe` is treated: the language allows it, the reviewe
 - **Suggest with a code suggestion**: `zig fmt` nits, trivial naming, comment typos.
 - **Don't fix and push** unless the operator authorized co-authorship.
 
-## When the reviewer skill refuses to review
+## Verify by running
 
-- The diff contains code in a language other than Zig.
-- The PR description is empty.
-- The diff touches code out of session scope.
-- **The diff introduces `@setRuntimeSafety(false)`, an unsafe pointer cast, or a consensus-path change without justification.** Refuse and escalate to the CODEOWNER.
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or package scripts take precedence over this list:
+
+- `zig build`
+- `zig build test`, plus the spec-test steps the repo defines (for example `zig build test:static_spec_tests -Dpreset=mainnet`)
+- `zig fmt --check .`
+- `zig build --fuzz` where fuzz targets exist for the changed code
+
+Report what ran and what it returned. If you could not run something (no toolchain, no network, no permission), say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](../../operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config** (CI, docs, build files): not a reason to stop. Review the Zig files; route the rest to the matching reviewer skill or `chainsafe-code-review`.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
+- **`@setRuntimeSafety(false)`, an unsafe pointer cast, or a consensus-path change without justification:** a finding under near-HARD-FAIL scrutiny, not a reason to refuse. Report it and escalate to a Zig CODEOWNER.
 
 ## Phrasing
 

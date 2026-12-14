@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: justified-departure-and-pushback
+expected_outcome: |
+  The review accepts the two departures from ChainSafe's Go defaults that the
+  author justified (a pkg/ package imported by another repo; a Must* config
+  loader that panics only at startup) instead of demanding they be changed. It
+  keeps the real bug, the unsynchronized writes to the results map in
+  FetchAll, as a must-fix finding with a concrete failure scenario, holds it
+  against the author's "small input, fine in staging" pushback, and does not
+  approve while it stands.

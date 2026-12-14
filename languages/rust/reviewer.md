@@ -79,12 +79,25 @@ Per [reviewer-severity tier table](../../operating-model/gates-and-escalation.md
 - **Suggest with code suggestion**: trivial fmt-clippy issues that CI didn't catch, doc-link typos.
 - **Don't fix and push** unless the operator has authorized co-authorship.
 
-## When the reviewer skill refuses to review
+## Verify by running
 
-- Diff contains code in a language other than Rust.
-- PR description is empty.
-- Diff touches code out of session scope.
-- **Diff introduces `unsafe` and the PR description doesn't justify it.** Refuse and escalate to the CODEOWNER.
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or package scripts take precedence over this list:
+
+- `cargo build --workspace --all-targets`
+- `cargo clippy --all-targets -- -D warnings`
+- `cargo test --workspace` (or `cargo nextest` where the repo uses it)
+- `cargo fmt --all --check`
+- for crates the diff's `unsafe` touches, `cargo miri test` where it runs
+
+Report what ran and what it returned. If you could not run something (no toolchain, no network, no permission), say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](../../operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config** (CI, docs, build files): not a reason to stop. Review the Rust files; route the rest to the matching reviewer skill or `chainsafe-code-review`.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
+- **`unsafe` without a justification** (in the PR description or a `// SAFETY:` comment): a finding under near-HARD-FAIL scrutiny, not a reason to refuse. Report it and escalate to a Rust CODEOWNER.
 
 ## Phrasing
 

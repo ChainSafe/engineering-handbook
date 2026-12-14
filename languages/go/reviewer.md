@@ -86,11 +86,24 @@ See [Effective Go](https://go.dev/doc/effective_go) for the canonical reference.
 - **Suggest with code suggestion**: typos, lint-clean trivia, missing `defer cancel()` on a `context.WithTimeout`.
 - **Don't fix and push** unless the operator has authorized co-authorship for this PR.
 
-## When the reviewer skill refuses to review
+## Verify by running
 
-- The diff contains code in a language other than Go (use the right reviewer skill).
-- The PR description is empty (nothing to verify against).
-- The diff touches packages out of the session's named scope.
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or package scripts take precedence over this list:
+
+- `go build ./...`
+- `go vet ./...`
+- `go test -race ./...`
+- `golangci-lint run` with the repo's config
+- after regenerating mocks, `git diff --exit-code` to catch drift
+
+Report what ran and what it returned. If you could not run something (no toolchain, no network, no permission), say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](../../operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config** (CI, docs, build files): not a reason to stop. Review the Go files; route the rest to the matching reviewer skill or `chainsafe-code-review`.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
 
 ## Phrasing
 
