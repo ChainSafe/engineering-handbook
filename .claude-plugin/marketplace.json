@@ -21,22 +21,18 @@
       "strict": false,
       "skills": [
         "./chainsafe-code-review",
-        "./chainsafe-go-architect",
-        "./chainsafe-go-developer",
+        "./chainsafe-daml-reviewer",
+        "./chainsafe-go",
         "./chainsafe-go-reviewer",
         "./chainsafe-pr-author",
         "./chainsafe-research-plan-implement",
-        "./chainsafe-rust-architect",
-        "./chainsafe-rust-developer",
+        "./chainsafe-rust",
         "./chainsafe-rust-reviewer",
-        "./chainsafe-solidity-architect",
-        "./chainsafe-solidity-developer",
+        "./chainsafe-solidity",
         "./chainsafe-solidity-reviewer",
-        "./chainsafe-typescript-architect",
-        "./chainsafe-typescript-developer",
+        "./chainsafe-typescript",
         "./chainsafe-typescript-reviewer",
-        "./chainsafe-zig-architect",
-        "./chainsafe-zig-developer",
+        "./chainsafe-zig",
         "./chainsafe-zig-reviewer"
       ]
     }
