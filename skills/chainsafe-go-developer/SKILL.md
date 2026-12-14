@@ -1,6 +1,6 @@
 ---
 name: chainsafe-go-developer
-description: Idiomatic Go development at ChainSafe — implementation-level guidance for writing Go code in Gossamer and other Go projects. Use this skill whenever the user is writing Go code, asking how to do something in Go, debugging Go, picking between Go patterns at the line/function level, setting up Go tooling, configuring golangci-lint, writing Go tests, mocking interfaces in Go, dealing with context propagation, structuring errors with %w, or any other concrete Go coding task. EVEN IF the user does not say "Go" explicitly but the file in scope is .go. Triggers on "write a Go function", "implement in Go", "how do I X in Go", "fix this Go code", "test this Go function", "mock this interface", "lint my Go", "Go CI setup", "context handling", "gomock", "table-driven test", "%w vs %v", "error wrapping in Go", ".golangci.yml". Do NOT use for Go architectural design (use chainsafe-go-architect) or Go PR review (use chainsafe-go-reviewer).
+description: Idiomatic Go development at ChainSafe — implementation-level guidance for writing Go code in Gossamer and other Go projects. Use this skill whenever the user is writing Go code, asking how to do something in Go, debugging Go, picking between Go patterns at the line/function level, setting up Go tooling, configuring golangci-lint, writing Go tests, mocking interfaces in Go, dealing with context propagation, structuring errors with %w, or any other concrete Go coding task. Also applies when the user does not say "Go" but the file in scope is .go. Typical requests include "write a Go function", "implement in Go", "how do I X in Go", "fix this Go code", "test this Go function", "mock this interface", "lint my Go", "Go CI setup", "context handling", "gomock", "table-driven test", "%w vs %v", "error wrapping in Go", ".golangci.yml". Not for Go architectural design (use chainsafe-go-architect) or Go PR review (use chainsafe-go-reviewer).
 metadata:
   type: role-workflow
   language: go
@@ -12,6 +12,10 @@ metadata:
 # Go Developer
 
 Idiomatic Go implementation at ChainSafe. The full reference is [`languages/go/developer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/developer.md); load that file for complete guidance. This skill is the operational summary.
+
+## How to use this guidance
+
+These are ChainSafe's Go defaults, each with a reason. Follow them by default — they encode what has worked across our codebases — but they are not rules. When the project's own conventions differ, or you have evidence that another approach is better for the code in front of you, use the better approach and say so: in `plan.md` for planned work, otherwise in your summary or PR, naming the default you departed from ([contract](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/collaborator-statement.md#peers-on-judgment-humans-hold-the-keys)). The project's linters, formatter and CI are the ground truth for style.
 
 ## Tooling baselines
 

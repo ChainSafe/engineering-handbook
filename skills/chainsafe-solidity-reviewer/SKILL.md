@@ -1,6 +1,6 @@
 ---
 name: chainsafe-solidity-reviewer
-description: HARD FAIL tier PR review for Solidity contracts at ChainSafe (Sygma bridge and crypto work). Use whenever the user is reviewing a Solidity PR, asking for contract review, checking for reentrancy / upgrade safety / access control / audit-readiness, or verifying a Solidity diff against ChainSafe conventions. EVEN IF the user does not ask for "Solidity review" — triggers on "review this contract", "is this Solidity correct", "check for reentrancy", "upgrade safety review", "audit-readiness", "security review", "Solidity diff", "Sygma review", "contract PR review". This reviewer emits HARD FAIL on reentrancy, upgrade safety, tx.origin, access-control gaps, unchecked external calls. Operator overrides are logged in the PR description. Do NOT use for Solidity design (use chainsafe-solidity-architect) or implementation (use chainsafe-solidity-developer).
+description: HARD FAIL tier PR review for Solidity contracts at ChainSafe (Sygma bridge and crypto work). Use whenever the user is reviewing a Solidity PR, asking for contract review, checking for reentrancy / upgrade safety / access control / audit-readiness, or verifying a Solidity diff against ChainSafe conventions. Also applies when the user does not ask for "Solidity review", for example "review this contract", "is this Solidity correct", "check for reentrancy", "upgrade safety review", "audit-readiness", "security review", "Solidity diff", "Sygma review", "contract PR review". This reviewer emits HARD FAIL on reentrancy, upgrade safety, tx.origin, access-control gaps, unchecked external calls. Operator overrides are logged in the PR description. Not for Solidity design (use chainsafe-solidity-architect) or implementation (use chainsafe-solidity-developer).
 metadata:
   type: role-workflow
   language: solidity
@@ -15,6 +15,12 @@ metadata:
 Reviewer skill for Solidity PRs. Per [reviewer-severity tier table](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#8-reviewer-skill-hard-fail), emits **HARD FAIL** for security-critical findings. Agent reports; operator decides; bypass is logged in the PR with explicit `Override: HARD FAIL <id> for reason <reason>` per [agent-era invariant §7](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/agent-era-invariants.md#7-no-bypass-of-reviewer-skill-hard-fail-findings).
 
 Full reference: [`languages/solidity/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/solidity/reviewer.md).
+
+## How to use this checklist
+
+The checks below are what ChainSafe has learned to look for in Solidity — prompts for judgment, not patterns to match. Report a finding when you can say what goes wrong and where. A departure from a ChainSafe default that the author justified, or that this code clearly calls for, is not a finding; if the guideline itself looks wrong for this code, say that too — reviewers and authors are peers, and evidence settles disagreements ([contract](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/collaborator-statement.md#peers-on-judgment-humans-hold-the-keys)).
+
+HARD FAIL checks are the exception to that latitude. A HARD FAIL finding blocks LGTM until it is fixed or a human overrides it. You may argue that a specific finding is a false positive — with the evidence — but you do not clear it yourself.
 
 ## HARD FAIL checks (refuses LGTM until resolved or explicitly overridden)
 
