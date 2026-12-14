@@ -1,6 +1,6 @@
 ---
 name: chainsafe-rust-reviewer
-description: Language-specific PR review for Rust code at ChainSafe (Forest, Mina-rs, ChainBridge Substrate, other Rust projects). Use this skill whenever the user is reviewing a Rust PR, asking for Rust code review, checking Rust code for common mistakes, verifying a Rust diff against ChainSafe conventions, looking for unwrap misuse, unsafe soundness, async pitfalls (mutex-across-await, missing Send/Sync), error-handling issues, or public-API problems. Also applies when the user does not ask for "Rust review", for example "review this Rust PR", "is this Rust correct", "check this Rust function", "look for issues in this Rust", "review the diff", "what's wrong with this Rust", "unsafe review", "Tokio review". Findings emit at SOFT WARNING by default; `unsafe` blocks promote to near-HARD-FAIL scrutiny per Forest's AI_POLICY. Not for Rust design (use chainsafe-rust-architect) or Rust implementation guidance (use chainsafe-rust-developer).
+description: Language-specific PR review for Rust code at ChainSafe (Forest, Mina-rs, ChainBridge Substrate, other Rust projects). Use this skill whenever the user is reviewing a Rust PR, asking for Rust code review, checking Rust code for common mistakes, verifying a Rust diff against ChainSafe conventions, looking for unwrap misuse, unsafe soundness, async pitfalls (mutex-across-await, missing Send/Sync), error-handling issues, or public-API problems. Also applies when the user does not ask for "Rust review", for example "review this Rust PR", "is this Rust correct", "check this Rust function", "look for issues in this Rust", "review the diff", "what's wrong with this Rust", "unsafe review", "Tokio review". Findings emit at SOFT WARNING by default; `unsafe` blocks promote to near-HARD-FAIL scrutiny per Forest's AI_POLICY. Not for designing or writing Rust (use chainsafe-rust).
 metadata:
   type: role-workflow
   language: rust
@@ -116,6 +116,6 @@ Stop and ask only when the diff touches code outside the session's authorized sc
 - Full reference: [`languages/rust/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/reviewer.md)
 - Gotchas: [`languages/rust/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/rust/gotchas.md)
 - Universal review: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
-- Sister roles: `chainsafe-rust-architect`, `chainsafe-rust-developer`
+- Design and implementation: `chainsafe-rust`
 - Forest AI policy: https://github.com/ChainSafe/forest/blob/main/AI_POLICY.md
 - Upstream: [Effective Rust](https://effective-rust.com/) · [The Rust Book](https://doc.rust-lang.org/book/)

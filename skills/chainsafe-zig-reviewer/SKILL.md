@@ -1,6 +1,6 @@
 ---
 name: chainsafe-zig-reviewer
-description: Language-specific PR review for Zig code at ChainSafe (lodestar-z — consensus-critical Zig for SSZ, hashTreeRoot, Merkleization, hashing). Use this skill whenever the user is reviewing a Zig PR, asking for Zig code review, checking Zig for common mistakes, verifying a Zig diff against ChainSafe conventions, looking for allocator/leak issues, missing defer/errdefer, swallowed errors, undefined behavior, unjustified @setRuntimeSafety(false) or @ptrCast, integer-overflow bugs, or consensus-correctness gaps. Also applies when the user does not ask for "Zig review", for example "review this Zig PR", "is this Zig correct", "check this Zig function", "review the diff", "memory leak review", "undefined behavior check", "SSZ correctness", "allocator review". Findings emit at SOFT WARNING by default; memory-safety/UB and consensus-correctness paths promote to near-HARD-FAIL scrutiny. Not for Zig design (use chainsafe-zig-architect) or Zig implementation guidance (use chainsafe-zig-developer).
+description: Language-specific PR review for Zig code at ChainSafe (lodestar-z — consensus-critical Zig for SSZ, hashTreeRoot, Merkleization, hashing). Use this skill whenever the user is reviewing a Zig PR, asking for Zig code review, checking Zig for common mistakes, verifying a Zig diff against ChainSafe conventions, looking for allocator/leak issues, missing defer/errdefer, swallowed errors, undefined behavior, unjustified @setRuntimeSafety(false) or @ptrCast, integer-overflow bugs, or consensus-correctness gaps. Also applies when the user does not ask for "Zig review", for example "review this Zig PR", "is this Zig correct", "check this Zig function", "review the diff", "memory leak review", "undefined behavior check", "SSZ correctness", "allocator review". Findings emit at SOFT WARNING by default; memory-safety/UB and consensus-correctness paths promote to near-HARD-FAIL scrutiny. Not for designing or writing Zig (use chainsafe-zig).
 metadata:
   type: role-workflow
   language: zig
@@ -93,4 +93,4 @@ Stop and ask only when the diff touches code outside the session's authorized sc
 - Full reference: [`languages/zig/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/reviewer.md)
 - Gotchas: [`languages/zig/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/zig/gotchas.md)
 - Universal review: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
-- Sister roles: `chainsafe-zig-architect`, `chainsafe-zig-developer`
+- Design and implementation: `chainsafe-zig`

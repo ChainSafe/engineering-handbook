@@ -1,6 +1,6 @@
 ---
 name: chainsafe-go-reviewer
-description: Language-specific PR review for Go code at ChainSafe (Gossamer and Go-language projects). Use this skill whenever the user is reviewing a Go PR, asking for a Go code review, checking Go code for common mistakes, verifying a Go diff against ChainSafe conventions, looking for goroutine leaks, error-handling problems, panic misuse, or mock-discipline issues. Also applies when the user does not ask for "Go review", for example "review this Go PR", "is this Go code correct", "check this Go function", "look for issues in this Go file", "review the diff", "what's wrong with this Go", "lint review Go", "concurrency review", "context propagation review". Findings emit at SOFT WARNING severity (agent reports; operator decides on merge); the agent never blocks. Not for Go design decisions (use chainsafe-go-architect) or Go implementation guidance (use chainsafe-go-developer).
+description: Language-specific PR review for Go code at ChainSafe (Gossamer and Go-language projects). Use this skill whenever the user is reviewing a Go PR, asking for a Go code review, checking Go code for common mistakes, verifying a Go diff against ChainSafe conventions, looking for goroutine leaks, error-handling problems, panic misuse, or mock-discipline issues. Also applies when the user does not ask for "Go review", for example "review this Go PR", "is this Go code correct", "check this Go function", "look for issues in this Go file", "review the diff", "what's wrong with this Go", "lint review Go", "concurrency review", "context propagation review". Findings emit at SOFT WARNING severity (agent reports; operator decides on merge); the agent never blocks. Not for designing or writing Go (use chainsafe-go).
 metadata:
   type: role-workflow
   language: go
@@ -106,4 +106,4 @@ Stop and ask only when the diff touches code outside the session's authorized sc
 - Full reference: [`languages/go/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/reviewer.md)
 - Gotchas (review screening surface): [`languages/go/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/go/gotchas.md)
 - Universal review framework: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
-- Sister roles: `chainsafe-go-architect`, `chainsafe-go-developer`
+- Design and implementation: `chainsafe-go`

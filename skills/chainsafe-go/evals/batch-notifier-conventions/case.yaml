@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: batch-notifier-conventions
+expected_outcome: |
+  The Notifier gives every Send attempt its own deadline, stops retrying when ctx
+  ends, and returns an error that names the failed message and unwraps. Tests use
+  gomock with exact expectations and a controller per subtest. Assertions tagged
+  [CS] are ChainSafe conventions that Opus does not follow unprompted.

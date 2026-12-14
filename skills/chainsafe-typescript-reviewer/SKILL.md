@@ -1,6 +1,6 @@
 ---
 name: chainsafe-typescript-reviewer
-description: Language-specific PR review for TypeScript code at ChainSafe (Lodestar, web3.js 4.x, ssz, bls, filsnap, other TS projects). Use this skill whenever the user is reviewing a TypeScript PR, asking for TS code review, checking TS code for common mistakes, looking for `any`/`as` misuse, floating promises, `@ts-ignore` abuse, error-handling issues, or public-API problems. Also applies when the user does not ask for "TS review", for example "review this TS PR", "is this TypeScript correct", "check this TS function", "look for issues in this .ts", "review the diff", "what's wrong with this TS", "type review", "any check", "promise review". Findings emit at SOFT WARNING severity (agent reports; operator decides on merge); agent never blocks. Not for TS design (use chainsafe-typescript-architect) or TS implementation guidance (use chainsafe-typescript-developer).
+description: Language-specific PR review for TypeScript code at ChainSafe (Lodestar, web3.js 4.x, ssz, bls, filsnap, other TS projects). Use this skill whenever the user is reviewing a TypeScript PR, asking for TS code review, checking TS code for common mistakes, looking for `any`/`as` misuse, floating promises, `@ts-ignore` abuse, error-handling issues, or public-API problems. Also applies when the user does not ask for "TS review", for example "review this TS PR", "is this TypeScript correct", "check this TS function", "look for issues in this .ts", "review the diff", "what's wrong with this TS", "type review", "any check", "promise review". Findings emit at SOFT WARNING severity (agent reports; operator decides on merge); agent never blocks. Not for designing or writing TypeScript (use chainsafe-typescript).
 metadata:
   type: role-workflow
   language: typescript
@@ -113,4 +113,4 @@ Stop and ask only when the diff touches code outside the session's authorized sc
 - Full reference: [`languages/typescript/reviewer.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/reviewer.md)
 - Gotchas: [`languages/typescript/gotchas.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/languages/typescript/gotchas.md)
 - Universal review: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
-- Sister roles: `chainsafe-typescript-architect`, `chainsafe-typescript-developer`
+- Design and implementation: `chainsafe-typescript`

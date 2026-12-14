@@ -1,6 +1,6 @@
 ---
 name: chainsafe-solidity-reviewer
-description: HARD FAIL tier PR review for Solidity contracts at ChainSafe (Sygma bridge and crypto work). Use whenever the user is reviewing a Solidity PR, asking for contract review, checking for reentrancy / upgrade safety / access control / audit-readiness, or verifying a Solidity diff against ChainSafe conventions. Also applies when the user does not ask for "Solidity review", for example "review this contract", "is this Solidity correct", "check for reentrancy", "upgrade safety review", "audit-readiness", "security review", "Solidity diff", "Sygma review", "contract PR review". This reviewer emits HARD FAIL on reentrancy, upgrade safety, tx.origin, access-control gaps, unchecked external calls. Operator overrides are logged in the PR description. Not for Solidity design (use chainsafe-solidity-architect) or implementation (use chainsafe-solidity-developer).
+description: HARD FAIL tier PR review for Solidity contracts at ChainSafe (Sygma bridge and crypto work). Use whenever the user is reviewing a Solidity PR, asking for contract review, checking for reentrancy / upgrade safety / access control / audit-readiness, or verifying a Solidity diff against ChainSafe conventions. Also applies when the user does not ask for "Solidity review", for example "review this contract", "is this Solidity correct", "check for reentrancy", "upgrade safety review", "audit-readiness", "security review", "Solidity diff", "Sygma review", "contract PR review". This reviewer emits HARD FAIL on reentrancy, upgrade safety, tx.origin, access-control gaps, unchecked external calls. Operator overrides are logged in the PR description. Not for designing or writing Solidity (use chainsafe-solidity).
 metadata:
   type: role-workflow
   language: solidity
@@ -136,4 +136,4 @@ The agent does not override on the operator's behalf. The operator types the ove
 - Universal review: [`workflows/code-review.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/workflows/code-review.md)
 - HARD FAIL gate: [`operating-model/gates-and-escalation.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/operating-model/gates-and-escalation.md#8-reviewer-skill-hard-fail)
 - Invariant: [`invariants/agent-era-invariants.md`](https://raw.githubusercontent.com/ChainSafe/engineering-handbook/main/invariants/agent-era-invariants.md#7-no-bypass-of-reviewer-skill-hard-fail-findings)
-- Sister roles: `chainsafe-solidity-architect`, `chainsafe-solidity-developer`
+- Design and implementation: `chainsafe-solidity`
