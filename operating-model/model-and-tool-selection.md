@@ -103,15 +103,17 @@ When a task matches a packaged skill in [`skills/`](../skills/), prefer the skil
 
 When no skill matches, work from first principles using the Collaborator Contract.
 
-### Do not chain skills automatically
+### Compose complementary skills; ask when skills compete
 
-If the work could plausibly invoke two skills, ask the operator which is in scope before invoking either. Auto-chaining is a frequent source of scope creep.
+Some skills are built to work together, and loading them together needs no permission: `chainsafe-code-review` with the language reviewer for the code in the diff, `chainsafe-research-plan-implement` with the language developer skill for the code being changed, a reviewer skill per language in a mixed-language PR.
+
+Ask the operator only when two skills compete for the same task — two different workflows that would each take over the work. Choosing between them changes the scope of what happens next, and that is the operator's call.
 
 ## Anti-patterns
 
 - **"Use Opus just in case."** Opus is expensive in latency and tokens. Use it when the work earns it; the cheaper tiers handle most engineering work fine.
 - **"Load every available MCP."** More tools means more surface area, more confusion, and more places for the agent to do something the operator did not authorize.
-- **"Combine three skills into one mega-flow."** If a task does not match a single skill, work from the contract; do not improvise multi-skill choreography.
+- **"Combine competing workflows into one mega-flow."** Complementary skills compose (see above); competing workflows do not. If a task does not match a skill, work from the contract.
 - **"Silently switch model mid-session."** Agents do not switch models. Agents surface model-mismatch and let the operator decide.
 - **"Browse product repos for context."** If you have not been authorized to work on a product, do not load its repo just because it looks relevant.
 

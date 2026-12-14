@@ -90,7 +90,7 @@ Do not bulk-load the handbook. The whole tree is larger than any single task nee
 
 - A skill listed in `llms.txt` with a triggering description that matches the task → load the SKILL.md, follow its instructions, do not re-derive its workflow.
 - A skill that does not match → do not load it. The triggering descriptions are written so foreign agents can self-select.
-- Two candidate skills → ask the operator before invoking either. See [`model-and-tool-selection.md` §"Do not chain skills automatically"](./model-and-tool-selection.md#do-not-chain-skills-automatically).
+- Two candidate skills → load both if they complement each other (a workflow skill plus a language skill); ask the operator only when they compete for the same task. See [`model-and-tool-selection.md` §"Compose complementary skills; ask when skills compete"](./model-and-tool-selection.md#compose-complementary-skills-ask-when-skills-compete).
 
 ### When a referenced page is missing
 
