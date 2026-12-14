@@ -74,6 +74,7 @@ Refusals (a smaller, closed set of things the agent will not do even if the oper
 - **Creating cloud resources that incur cost.** EC2 instances, RDS, Lambda functions, S3 buckets in unfamiliar regions, anything billable.
 - **Making paid API calls beyond a small exploratory budget.** A few cents during research is fine; gate when the call quantity or unit cost stops being trivial.
 - **Sending to external services that meter usage** — Twilio, Sendgrid, paid LLM APIs, etc.
+- **Drawing on AI usage credits** — continuing past a Claude seat's allowance, enabling fast mode, or switching to a model the runtime bills to usage credits. See [model and tool selection](./model-and-tool-selection.md#seat-type-and-usage-allowance).
 
 *Why:* the agent does not see the bill. The operator does.
 
