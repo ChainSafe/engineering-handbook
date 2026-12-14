@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: maintain-reverses-decision
+expected_outcome: |
+  The code switches to the event stream, and the same change records the
+  reversal as a new decision record that supersedes 0001 (with who agreed and
+  when), marks 0001 superseded without rewriting its reasoning, and updates the
+  current guidance that still forbade subscriptions.

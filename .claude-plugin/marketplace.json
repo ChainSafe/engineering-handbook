@@ -21,6 +21,7 @@
       "strict": false,
       "skills": [
         "./chainsafe-code-review",
+        "./chainsafe-control-center",
         "./chainsafe-daml-reviewer",
         "./chainsafe-go",
         "./chainsafe-go-reviewer",

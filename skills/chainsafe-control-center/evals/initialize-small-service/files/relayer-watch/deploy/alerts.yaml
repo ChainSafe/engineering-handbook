@@ -1,0 +1,6 @@
+groups:
+  - name: relayer-watch
+    rules:
+      - alert: RelayerStalled
+        expr: time() - relayer_last_relay_timestamp_seconds > 600
+        labels: {severity: page}

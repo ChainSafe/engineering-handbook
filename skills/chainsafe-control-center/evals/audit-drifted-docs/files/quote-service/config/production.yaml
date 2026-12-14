@@ -1,0 +1,3 @@
+store:
+  driver: sqlite   # TODO: switch to postgres once the RDS instance is provisioned
+  path: /var/lib/quote-service/audit.db
