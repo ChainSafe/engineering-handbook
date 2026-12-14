@@ -2,21 +2,22 @@
 
 How an agent picks which model to run on, which MCPs and tools to load, and which skills to invoke — without violating the [Collaborator Contract](./collaborator-statement.md).
 
-> **In one line:** Start with the cheapest viable tool. Escalate when the work earns it. Do not load everything by default.
+> **In one line:** Opus-class at default effort is the starting point for engineering work. Step down for lighter, well-scoped tasks; turn effort up when the work earns it. Do not load every tool by default.
 
 ## Who picks what
 
-In most runtimes (Claude Code, Cursor, the Claude desktop app, custom Agent-SDK bots), the **operator** picks the model before launching the session. The agent does not unilaterally switch. The agent's job is to **notice and surface** when the current model is the wrong size for the task — not to silently reach for a different one.
+In most runtimes (Claude Code, Cursor, the Claude desktop app, custom Agent-SDK bots), the **operator** picks the model before launching the session. The agent does not unilaterally switch. The agent's job is to **notice and surface** when the current model or effort level is the wrong size for the task — not to silently reach for a different one.
 
 The **agent** picks freely among:
 
 - Which MCPs and tools to load, within the operator's authorized scope.
 - Which skill to invoke for a given work shape.
-- Which sub-agent or delegation pattern to use, if the runtime supports them.
+- Which sub-agent or delegation pattern to use, if the runtime supports them — including running a sub-agent on a **smaller** tier than the session (see [Sub-agents](#sub-agents)). Never a larger or credit-billed one without asking.
 
 The **operator** picks:
 
-- Base model tier (Opus / Sonnet / Haiku).
+- Base model tier (Fable / Opus / Sonnet / Haiku) and effort level.
+- Whether usage credits, fast mode, or other metered extras are switched on.
 - Which integrations and credentials are available.
 - Hard constraints — cost ceiling, allowed-tool list, etc.
 
@@ -24,35 +25,77 @@ The **operator** picks:
 
 ### Principle
 
-Start with the cheapest model that can complete the task. Escalate to a larger model when the work earns it — not preemptively.
+Start on the **Opus tier at default effort** for engineering work. Step down to Sonnet or Haiku for lighter, well-scoped tasks. Escalate — effort first, then tier — when the work earns it.
 
-"Earns it" means one of:
+This matches Anthropic's current guidance, which names Opus "the recommended starting point for most coding and other complex, multi-step work" and Sonnet the choice for "lighter, well-scoped tasks" ([Claude Code model configuration](https://code.claude.com/docs/en/model-config)). It is also the default Claude Code picks on Team and Enterprise seats. A wrong answer from an undersized model costs operator review time, which is the scarcer resource; on a seat plan the tokens come out of an allowance, not a per-token bill.
 
-- The task involves multi-step reasoning across files or systems.
-- The task is security- or correctness-critical (Solidity, Daml, cryptographic code, anything in a hot production path).
-- An attempt with a smaller model produced wrong output or got stuck in a loop.
+The exception is **API-billed automation** — CI review bots, `claude -p` in pipelines, Agent SDK services running on an API key. There every token is billed per use, so right-size per task and start as small as the task allows.
+
+"Earns it" — raise effort, or step up a tier — means one of:
+
+- The task involves multi-step reasoning across files or systems and the current setting is visibly struggling.
+- The task is security- or correctness-critical (Solidity, Daml, cryptographic code, consensus code, anything in a hot production path).
+- An attempt at the current setting produced wrong output or got stuck in a loop.
 - The operator asked for higher rigor.
 
-### Rough mapping
+### Two dials: tier and effort
 
-| Task class | Starting model tier |
+**Tier** picks the model. Use the runtime's aliases (`opus`, `sonnet`, `haiku`, `fable` in Claude Code) rather than pinned model IDs, so guidance does not rot when a generation ships.
+
+| Tier | Use for |
 |---|---|
-| Quick lookups, summaries, simple edits, classifications | Haiku |
-| Most engineering work: code, code review, planning, ADR drafting | Sonnet |
-| Hard debugging, complex multi-file refactors, security-critical review, novel system design, ledger or invariant work | Opus |
+| **Fable** | The hardest, longest-running work: novel system design, deep debugging where Opus at high effort has already failed. May draw on usage credits — [cost gate](./gates-and-escalation.md#7-cost-and-external-resource-creation). |
+| **Opus** | Most engineering work: code, code review, planning, ADR drafting, multi-file refactors, security-critical review, ledger or invariant work. The default. |
+| **Sonnet** | Lighter, well-scoped tasks: a single-file change against a clear spec, test scaffolding, docs edits. Teammates in multi-agent runs. |
+| **Haiku** | Quick lookups, summaries, classification, mechanical edits; sub-agents doing search-style exploration. |
 
-This is a starting point, not a contract. If a Sonnet session is repeatedly producing weak output on a class of task, escalate. If an Opus session is being used for one-line README edits, downsize.
+**Effort** sets how hard the chosen model thinks (`/effort low | medium | high | xhigh | max` in Claude Code; default is medium on current models). It is usually the better first lever — it changes rigor without losing the session's context.
+
+| Effort | Use for |
+|---|---|
+| `low` | Mechanical work: renames, formatting, boilerplate. Prefer this to switching to a smaller tier mid-task. |
+| `medium` (default) | Normal engineering work. |
+| `high` / `xhigh` | Hard debugging, security-critical review (Solidity, Daml, `unsafe` Rust, consensus code), design work with real trade-offs. |
+| `max` | One hard problem, not a whole session. Drop back once it is solved. In Claude Code, `ultrathink` in a prompt raises effort for that one turn. |
+
+**Security-critical work does not downshift.** Solidity, Daml, cryptographic and consensus code stay on Opus or above, at `high` effort or above for review, regardless of how much allowance is left.
+
+**Hybrid for long plan-then-implement runs:** Claude Code's `opusplan` alias runs Opus in plan mode and Sonnet for execution. It fits the [`chainsafe-research-plan-implement`](../skills/chainsafe-research-plan-implement/SKILL.md) flow when allowance is tight, because every design decision is made in the plan, and implementation is meant to be mechanical.
+
+### Sub-agents
+
+Sub-agents (Claude Code's Explore / Plan / custom agents) can run on a different tier from the session. Put search-style exploration and log digging on `haiku`, well-scoped parallel work on `sonnet`. A sub-agent's usage still draws from the operator's allowance, so a fan-out of five parallel agents is not free — say so before launching one on a Standard seat.
+
+### Seat type and usage allowance
+
+On Claude Team (and seat-based Enterprise), each engineer's seat comes with its own allowance; limits are per member, not pooled. Per Anthropic's [Team plan page](https://support.claude.com/en/articles/9266767-what-is-the-team-plan), as of 2026-12:
+
+| | Standard seat | Premium seat |
+|---|---|---|
+| Claude Code | Included | Included |
+| Per-session allowance | 1.25× Pro | 6.25× Pro |
+| Weekly limit | Yes, across all models | Yes, across all models |
+| Working posture | Opus at default effort for core work. Push exploration to Haiku/Sonnet sub-agents, use `opusplan` for long runs, `/clear` between unrelated tasks. | Opus at default effort; raise effort freely on hard problems; parallel sub-agents are fine. |
+
+Seat multipliers change; check the linked page and `/usage` rather than trusting this table forever. If an engineer keeps hitting the Standard limit on real work, the fix is a Premium seat, not a smaller model on security-critical code.
+
+**Usage credits** let a seat keep working past its allowance, billed per use. Anything that draws on them is under the [cost gate](./gates-and-escalation.md#7-cost-and-external-resource-creation): the agent asks before using it, it does not turn it on itself. That covers:
+
+- Usage beyond the seat allowance.
+- **Fast mode** — up to 2.5× faster output at a higher per-token rate. On subscription plans it is billed to usage credits only, and an org Owner must enable it.
+- Model rows that the picker marks as requiring usage credits (Fable may be one).
 
 ### Surfacing model mismatch to the operator
 
-When the agent notices the model is mismatched, it says so explicitly. Examples:
+When the agent notices the model or effort is mismatched, it says so explicitly. Examples:
 
-- "I am running on Haiku and this task involves cross-file reasoning over the Forest p2p layer. I will continue but recommend switching to Sonnet or Opus for this session."
-- "I have made three attempts at this debugging session on Sonnet and the proposed fixes have been wrong each time. I recommend a fresh Opus session, picking up from the research artifact I wrote."
+- "I am running on Haiku and this task involves cross-file reasoning over the Forest p2p layer. I will continue but recommend switching to Opus for this session."
+- "I have made three attempts at this debugging session on Opus at medium effort and the proposed fixes have been wrong each time. I recommend `/effort high`; if that also fails, a fresh session on Fable, picking up from the research artifact I wrote — that may use usage credits, so it is your call."
+- "This is a Solidity reentrancy review and the session is on Sonnet. I recommend Opus at high effort before I start."
 
 Do not silently bail. Do not silently push through.
 
-This page refers to capability tiers (Haiku-class, Sonnet-class, Opus-class), not specific model versions. Map your provider's current generations onto these tiers; the tier logic holds as new models ship.
+This page refers to capability tiers (Haiku-class, Sonnet-class, Opus-class, Fable-class), not specific model versions. Map your provider's current generations onto these tiers; the tier logic holds as new models ship.
 
 ## Tool and MCP selection
 
@@ -109,7 +152,10 @@ If the work could plausibly invoke two skills, ask the operator which is in scop
 
 ## Anti-patterns
 
-- **"Use Opus just in case."** Opus is expensive in latency and tokens. Use it when the work earns it; the cheaper tiers handle most engineering work fine.
+- **"Downshift security-critical work to save allowance."** Solidity, Daml, cryptographic and consensus code stay on Opus or above. If the allowance cannot cover the work, that is a seat question for the operator, not a reason to review on Haiku.
+- **"`max` effort for the whole session."** `max` is for one hard problem. Leaving it on burns allowance on routine turns and slows every reply.
+- **"Turn on fast mode or credit-billed models to get unstuck."** Both bill to usage credits. That is the operator's call under the [cost gate](./gates-and-escalation.md#7-cost-and-external-resource-creation).
+- **"Pin a model ID in docs or skills."** Use tier aliases (`opus`, `sonnet`, `haiku`). Pinned IDs rot within a release cycle.
 - **"Load every available MCP."** More tools means more surface area, more confusion, and more places for the agent to do something the operator did not authorize.
 - **"Combine three skills into one mega-flow."** If a task does not match a single skill, work from the contract; do not improvise multi-skill choreography.
 - **"Silently switch model mid-session."** Agents do not switch models. Agents surface model-mismatch and let the operator decide.
