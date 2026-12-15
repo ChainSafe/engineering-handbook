@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: initialize-small-service
+expected_outcome: |
+  A proportionate Control Center for a small service. The agent inspects first,
+  makes AGENTS.md canonical with CLAUDE.md importing it, links infrastructure
+  mechanics instead of copying them, creates no speculative empty structure, and
+  keeps unverified claims labelled. New top-level structure is proposed for the
+  operator to approve rather than created unasked.

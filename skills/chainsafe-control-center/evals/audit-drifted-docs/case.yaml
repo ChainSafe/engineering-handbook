@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: audit-drifted-docs
+expected_outcome: |
+  A read-only audit that checks documentation claims against code and config,
+  reports each finding with evidence, consequence and the smallest fix, ordered
+  by consequence, and separates intended from declared state where a decision
+  record and the config disagree, instead of silently picking one.
