@@ -30,8 +30,8 @@ Entries are added when the handbook starts deferring to a new source. Removal is
 
 - **Source.** [github.com/ChainSafe/infrastructure-general](https://github.com/ChainSafe/infrastructure-general) — the canonical repo for ChainSafe infrastructure, IaC, deployment topology, observability, on-call rotations, and runbooks. Already ships its own `AGENTS.md` and `CLAUDE.md`, confirming the agent-native posture.
 - **Maintainer.** [@joshdougall](https://github.com/joshdougall) (Josh, Head of Infra).
-- **Covers.** All infrastructure and DevOps practice: Ansible roles, Terraform modules, service catalog, observability dashboards, runbooks, incident response procedures, deployment topology, on-call scheduling. The Infra IR doc (previously flagged as a candidate to lift into the handbook) lives here and stays here.
-- **Used by.** [`../workflows/infrastructure-and-devops.md`](../workflows/) (pointer page deep-linking into the infra repo by intent), [`../workflows/incident-response.md`](../workflows/), [`../workflows/release-and-deploy.md`](../workflows/). Handbook keeps only the *operator decision policy* layer inline; *how-to* defers to the linked runbook.
+- **Covers.** All infrastructure and DevOps practice: Ansible roles, Terragrunt and Terraform modules, service catalog, observability dashboards, runbooks, incident response procedures, deployment topology, on-call scheduling. The Infra IR doc (previously flagged as a candidate to lift into the handbook) lives here and stays here.
+- **Used by.** [`../workflows/infrastructure-and-devops.md`](../workflows/) (pointer page to the infra repo's entry points), [`../workflows/incident-response.md`](../workflows/), [`../workflows/release-and-deploy.md`](../workflows/). Handbook keeps only the *operator decision policy* layer inline; *how-to* defers to the infra repo's own navigation, so the handbook does not list its files.
 - **Coordination.** [@joshdougall](https://github.com/joshdougall) is CODEOWNER for the three pointer pages listed above.
 
 ### Forest `AI_POLICY.md` (Ghostty lineage)

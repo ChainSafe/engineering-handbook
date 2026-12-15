@@ -4,8 +4,6 @@ This handbook holds only the **operator decision policy** layer for incidents. T
 
 > **In one line:** When to page, when to roll back, who approves a recovery action. The *how* defers to the runbooks.
 
-> **Status note.** The operator-decision-policy section below is complete. The [runbook deep-link map](#runbook-deep-link-map) is confirmed at file level; heading anchors *within* the runbooks are pending [@joshdougall](https://github.com/joshdougall)'s confirmation. Per the deep-link convention, where the upstream lacks an anchor we need for clean linking, the convention is to add the anchor upstream rather than work around it here.
-
 ## Operator decision policy
 
 These are the calls a human makes during an incident. The runbooks tell you the mechanics; this page tells you the decisions.
@@ -19,7 +17,7 @@ Page the on-call (and yourself) when any of these are true:
 - A monitoring alert fires that the [`infrastructure-alerts`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/infrastructure-alerts.md) runbook classifies as page-worthy.
 - Funds, assets, or signing keys are at risk.
 - A security event is suspected (suspicious access, leaked credential, exploited vulnerability).
-- The chain you're operating against is in a degraded state and the runbook for that chain (Polkadot, Ethereum, Filecoin, etc.) calls for it.
+- The chain you're operating against is in a degraded state and the runbook for that chain calls for it.
 
 Do not page for transient blips that auto-recover within the runbook's threshold. The runbooks define those thresholds; defer to them.
 
@@ -50,24 +48,11 @@ Rollback decisions are owned by the on-call operator in consultation with the ch
 | Closing the incident | The on-call, after the runbook's exit criteria are met |
 | Calling for a post-incident review | Always — every page-worthy incident gets one |
 
-## Runbook deep-link map
+## Runbooks
 
-### By chain / product
+The runbooks live in [`docs/runbooks/`](https://github.com/ChainSafe/infrastructure-general/tree/main/docs/runbooks), one file per chain, product, or alert family. If you were paged, find the runbook for the alert that fired. How paging is wired (routing, escalation path, receiving a page) is described in the infra repo's own docs; start from its [`AGENTS.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/AGENTS.md) or README.
 
-| Scenario | Runbook |
-|---|---|
-| General infrastructure alerts (cross-product) | [`infrastructure-alerts.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/infrastructure-alerts.md) |
-| Ethereum / Lodestar alerts | [`lodestar-alerts.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/lodestar-alerts.md) |
-| Filecoin alerts | [`filecoin-alerts.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/filecoin-alerts.md) |
-| Forest upgrade procedures | [`forest-upgrade-procedures.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/forest-upgrade-procedures.md) |
-| Polkadot alerts | [`polkadot-alerts.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/polkadot-alerts.md) |
-| Optimism alerts | [`optimism-alerts.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/optimism-alerts.md) |
-| Lido validator operations | [`lido-validator-operations.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/lido-validator-operations.md) |
-| Rocketpool node operations | [`rocketpool-node-operations.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/rocketpool-node-operations.md) |
-| IPFS gateway operations | [`ipfs-gateway-operations.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/ipfs-gateway-operations.md) |
-| Canton unclaimed rewards | [`canton-unclaimed-rewards.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/runbooks/canton-unclaimed-rewards.md) |
-
-If your scenario isn't listed: the runbook may not exist yet. Surface the gap to [@joshdougall](https://github.com/joshdougall) and the on-call; do not improvise from this page.
+This page does not list the runbooks: the folder changes faster than the handbook, and a stale entry sends a paged operator to a file that no longer exists. If no runbook covers your scenario, contact the on-call and [@joshdougall](https://github.com/joshdougall). Do not improvise from this page.
 
 ## Agent role during an incident
 
@@ -93,7 +78,7 @@ Agents can draft the document from chat logs, runbook executions, and PR history
 
 ## Related
 
-- [`infrastructure-and-devops.md`](./infrastructure-and-devops.md) — the broader infra deep-link map; this page is incident-specific.
+- [`infrastructure-and-devops.md`](./infrastructure-and-devops.md) — where to start in `infrastructure-general`; this page is incident-specific.
 - [`release-and-deploy.md`](./release-and-deploy.md) — release decisions whose backstop is this page when they go wrong.
 - [`../operating-model/gates-and-escalation.md`](../operating-model/gates-and-escalation.md) — the gates incidents put under stress.
 - [`../operating-model/collaborator-statement.md`](../operating-model/collaborator-statement.md) — operator-first applies under time pressure too.

@@ -51,23 +51,11 @@ Release freezes are announced in advance and noted in the relevant project track
 
 If you are an agent helping with deploys and you have not been told whether a freeze is active, ask before proceeding.
 
-## Deploy procedure deep links
+## Deploy procedures
 
-Deploy procedures are product-specific and live in `infrastructure-general`:
+Deploy procedures are product-specific and live in `infrastructure-general`. Start from the product's folder under [`docs/projects/`](https://github.com/ChainSafe/infrastructure-general/tree/main/docs/projects); for IaC, Ansible, and the associated repos (Kubernetes manifests, DNS), start from the infra repo's [`AGENTS.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/AGENTS.md) or README. This page does not list the procedures, so it does not go stale when they move.
 
-| Product / area | Procedure location |
-|---|---|
-| Canton (k8s) | [`docs/projects/canton/canton-k8s-deployment.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/canton/canton-k8s-deployment.md), [`canton-deploy-new-app.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/canton/canton-deploy-new-app.md) |
-| Forest staging environment | [`docs/projects/filecoin/forest-staging-environment.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/filecoin/forest-staging-environment.md) |
-| Lodestar production operations | [`docs/projects/ethereum/lodestar-production-operations.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/ethereum/lodestar-production-operations.md) |
-| Lodestar public services | [`docs/projects/ethereum/lodestar-public-services.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/ethereum/lodestar-public-services.md) |
-| SSV operator onboarding | [`docs/projects/ssv/onboarding-validator.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/ssv/onboarding-validator.md), [`operator-registration.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/ssv/operator-registration.md) |
-| Faucet operations | [`docs/projects/filecoin/faucet-operations.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/filecoin/faucet-operations.md) |
-| Snapshot service | [`docs/projects/filecoin/snapshot-service.md`](https://github.com/ChainSafe/infrastructure-general/blob/main/docs/projects/filecoin/snapshot-service.md) |
-| IaC / Terraform changes | [`terraform/`](https://github.com/ChainSafe/infrastructure-general/tree/main/terraform) — each subdirectory has its own README |
-| Ansible-driven deploys | [`ansible/`](https://github.com/ChainSafe/infrastructure-general/tree/main/ansible) |
-
-If a procedure isn't listed: it may not exist yet. Surface to [@joshdougall](https://github.com/joshdougall) before improvising.
+If you cannot find the procedure, it may not exist yet. Contact the on-call and [@joshdougall](https://github.com/joshdougall) before improvising.
 
 ## Agent role in releases and deploys
 
@@ -95,7 +83,7 @@ Not useful:
 ## Related
 
 - [`oneflow.md`](./oneflow.md) — the branching and tag-driven release model this page wraps. Defines `v.*.*` and `stage-*` tag conventions and the hot-fix flow.
-- [`infrastructure-and-devops.md`](./infrastructure-and-devops.md) — broader infra deep-link map.
+- [`infrastructure-and-devops.md`](./infrastructure-and-devops.md) — where to start in `infrastructure-general`.
 - [`incident-response.md`](./incident-response.md) — what to do when a deploy goes wrong.
 - [`repo-and-ci-setup.md`](./repo-and-ci-setup.md) — CI baseline the pre-flight readiness check assumes.
 - [`pr-authoring.md`](./pr-authoring.md) — where acceptance criteria come from.
