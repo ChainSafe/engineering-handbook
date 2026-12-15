@@ -78,15 +78,26 @@ A PR introducing or substantially changing a contract should be audit-ready by t
 
 If the PR is in scope for a scheduled audit, the audit firm gets an artifact bundle (spec, tests, deployment script) — the PR should produce that bundle without extra work.
 
-## When the reviewer skill refuses to review
+## Verify by running
 
-- Non-Solidity code in the diff.
-- PR description doesn't name the threat model.
-- PR introduces a privileged function without access control modifiers.
-- PR changes storage layout of an upgradeable contract without a layout-diff in the description.
-- PR is making a deployment-affecting change without a deployment script.
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or package scripts take precedence over this list:
 
-In each case, escalate to a Solidity CODEOWNER and the curator.
+- `forge build`
+- `forge test -vvv` (unit, fuzz and invariant suites)
+- `forge snapshot --check` for intentional gas changes
+- `slither .`
+- for upgradeable contracts, a storage-layout diff between the old and new versions (for example from `forge inspect`)
+
+Report what ran and what it returned. If you could not run something (no toolchain, no network, no permission), say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](../../operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config** (CI, docs, build files): not a reason to stop. Review the Solidity files; route the rest to the matching reviewer skill or `chainsafe-code-review`.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
+- **No threat model in the PR description:** review what the code shows, mark the review incomplete for audit-readiness, and ask for it.
+- **A privileged function without access control, a storage-layout change without a layout diff, or a deployment-affecting change without a deployment script:** findings, not reasons to refuse. Report them — the first two are HARD FAIL; produce the layout diff yourself if you can — and escalate to a Solidity CODEOWNER.
 
 ## Override mechanics
 

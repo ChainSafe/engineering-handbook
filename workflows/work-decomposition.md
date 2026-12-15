@@ -29,7 +29,7 @@ An issue is bite-sized when **all** of these hold. There is deliberately no line
 - **One PR closes it.** If closing it needs two PRs, it is two issues.
 - **One reviewer can review that PR in a single focused pass** — the ~10-minute standard from [`pr-authoring.md`](./pr-authoring.md#small-focused-self-contained). If a reviewer would have to schedule time for it, it is too big.
 - **It has written acceptance criteria** before work starts. "Done" is testable, not a matter of opinion.
-- **It carries no open design decision.** All the creative choices were made in the plan and annotation cycles. Implementation of a bite-sized issue is mechanical.
+- **It carries no open design decision.** All the creative choices were made in the plan and annotation cycles. Implementing a bite-sized issue is execution, not design; if a design question surfaces anyway, it goes back to the plan.
 - **It names the files or areas it expects to touch.** This is the scope statement the reviewer checks the diff against.
 - **It is independently understandable.** Someone can pick it up without reading the entire epic.
 

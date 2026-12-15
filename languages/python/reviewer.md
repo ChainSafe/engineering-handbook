@@ -80,12 +80,25 @@ Language-specific review for Python PRs at ChainSafe. Python's scope is internal
 - **Suggest with code suggestion:** trivial ruff fixes, type-hint additions on private functions, doc string formatting.
 - **Don't fix and push** unless authorized.
 
-## When the reviewer skill refuses to review
+## Verify by running
 
-- Non-Python code in diff.
-- Empty PR description.
-- Out-of-session-scope code.
-- **Python code in a production-product hot path** — refuse and escalate. The language choice is the architectural finding.
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or `pyproject.toml` scripts take precedence over this list:
+
+- `ruff check .`
+- `ruff format --check .`
+- `mypy --strict src/` (or the repo's configured target)
+- the test suite (`pytest`, as the repo runs it)
+- `uv lock --check` when dependencies changed
+
+Report what ran and what it returned. If you could not run something, say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](../../operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config:** not a reason to stop. Review the Python files; route the rest to the matching reviewer or the [universal review principles](../../workflows/code-review.md).
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
+- **Python in a production-product hot path:** the language choice is itself the finding — an architectural one. Report it and escalate to the curator; still review the code, since the finding may be overruled.
 
 ## Phrasing
 

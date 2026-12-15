@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: typed-fetch-conventions
+expected_outcome: |
+  fetchPrices validates the response at runtime with no any or unguarded casts,
+  throws distinguishable Error subclasses, accepts an AbortSignal, returns readonly
+  data, and is tested with Vitest. Assertions tagged [CS] are ChainSafe conventions
+  that Opus does not follow unprompted.

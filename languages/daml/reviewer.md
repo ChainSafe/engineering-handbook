@@ -28,10 +28,15 @@ Authoritative references for these checks live in the [Canton docs](https://docs
 
 ### Upgrade safety
 
-- **Template signature changes** (adding/removing/reordering fields, changing types) in a package version that doesn't carry the appropriate `@upgrade` annotations or migration choices.
-- **Choices renamed or removed** without a deprecation path. Existing contracts and downstream code break silently.
+Template changes that ship to an existing ledger follow Smart Contract Upgrade (SCU) rules — see [Upgrade Compatibility](https://docs.canton.network/appdev/modules/m6-upgrade-compatibility). The upgrade is declared in `daml.yaml`: the new package version names the previous DAR in its `upgrades:` field, and the compiler checks compatibility at build time.
+
+- **Deployed template changed without an upgrade path.** No `upgrades:` entry, or no upgrade checks in CI (`dpm upgrade-check`, tests exercising v1 contracts under v2 — see [`developer.md`](./developer.md)). A new package name or a dropped `upgrades:` entry that sidesteps the compiler check, without a migration plan, is the same finding.
+- **Breaking change to a deployed template** — removing a field, choice, template, variant constructor or interface instance; changing a field's type; changing an interface definition. The SCU compiler rejects these. Deprecate a choice instead (body `abort "Deprecated."`).
+- **New field that is not `Optional`** on a template, choice argument, or record return type. Existing contracts read added fields as `None`.
+- **Signatory or observer expressions changed** so they compute a different result for existing contracts — transactions on those contracts abort.
+- **`ensure` tightened.** It is re-evaluated on fetch and exercise, so existing contracts that fail the new predicate become unusable.
+- **Template retired with `ensure False`** without a plan for its existing contracts, which become unarchivable.
 - **Key structure changes.** Keys are part of the ledger identity; changing them migrates nothing automatically.
-- **No migration choice** designed into a template that will need to be upgraded. Adding it later means manual operator workarounds.
 - **Package version not bumped** when the template surface changed.
 
 ### Privacy
@@ -71,15 +76,24 @@ A merged Daml PR for production work should be audit-ready:
 
 Authoritative references for the above: [Authorization Model](https://docs.canton.network/appdev/modules/m3-authorization), [Upgrade Compatibility](https://docs.canton.network/appdev/modules/m6-upgrade-compatibility), [Upgrade Limitations](https://docs.canton.network/appdev/modules/m6-limitations), [Testing Upgrades](https://docs.canton.network/appdev/modules/m6-testing-upgrades), [Security Best Practices](https://docs.canton.network/appdev/modules/m7-security).
 
-## When the reviewer skill refuses to review
+## Verify by running
 
-- Non-Daml code in the diff.
-- PR description doesn't name the threat model.
-- PR introduces template changes without an `@upgrade` strategy or migration choice.
-- PR widens observer sets without an inline justification.
-- PR changes signatory set without explicit security review.
+Reading finds plausible problems; running finds real ones. Before writing findings, run what the project runs — its CI workflow, Makefile or package scripts take precedence over this list:
 
-In each case, escalate to a Daml CODEOWNER and the curator.
+- the project's Daml Script tests (`daml test`, or the `dpm` equivalent the project uses)
+- `dpm upgrade-check` and the tests that exercise v1 contracts under v2, for any change to a deployed template
+- the [`canton-ci`](https://github.com/ChainSafe/canton-ci) checks the repo runs
+
+Report what ran and what it returned. If you could not run something (no toolchain, no network, no permission), say so: the review is then read-only, and its findings are traced, not verified.
+
+## When the review is incomplete
+
+Stop and ask only when the diff touches code outside the session's authorized scope ([gate §6](../../operating-model/gates-and-escalation.md#6-repository-and-account-boundaries)) — expanding scope is the operator's call. Otherwise, review and say what is missing:
+
+- **Files in other languages or config** (CI, docs, build files): not a reason to stop. Review the Daml files; route the rest to the matching reviewer skill or `chainsafe-code-review`.
+- **No PR description:** review what the code shows, mark findings that depend on intent as conditional, and ask for it.
+- **No threat model in the PR description:** review what the code shows, mark the review incomplete for audit-readiness, and ask for it.
+- **A deployed template changed without an upgrade strategy, an observer set widened without justification, or a signatory set changed without a security review:** HARD FAIL findings, not reasons to refuse. Report them and escalate to a Daml CODEOWNER.
 
 ## Override mechanics
 
