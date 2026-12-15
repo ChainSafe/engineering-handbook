@@ -21,6 +21,10 @@ These principles provide a solid base for every engineer at ChainSafe — human 
 
 - **Standards lead to better code.** Use a systematic approach to ensure that code is of high quality. This involves using established practices and tools to create software that is easy to read, test, maintain, and extend. Standards should be encouraged, or enforced where necessary, through established processes such as code reviews. These standards should always be documented, and automated wherever possible.
 
+- **Autonomy follows risk.** Agents can act independently within agreed limits. Actions that could cause more harm or are harder to undo need more checking and approval. A human remains responsible for every agent-assisted change.
+
+- **Reason broadly, execute narrowly.** Agents need enough context to understand the work and avoid missing or duplicating existing solutions. Let them read relevant code and documentation, while keeping changes within the approved scope. Access to secrets and other sensitive information still requires approval.
+
 - **Plan for quality.** Quality should be a consideration at every development phase and a shared responsibility. Before building software components or systems a definition of quality must be established. Throughout development, this definition should be periodically re-evaluated and continuously targeted.
 
 - **Every piece of software is a building block.** Teams are responsible for creating software in a modular fashion that is designed to be easily understood, maintained, and integrated with other modules in the system. By doing so, we can enable others to build on top of our work, creating new functionality and extending the system in new and interesting ways.
@@ -47,6 +51,7 @@ Principles that are predominantly testable are restated as invariants. Examples:
 - *Plan for quality* → invariant: every non-trivial change ships with a definition of quality that was set *before* implementation.
 - *Document everything* → invariant: every non-trivial change ships with an ADR or PR description an operator can audit.
 - *Transparency by default* → invariant: decisions live in the repo, not in chat.
+- *Autonomy follows risk* → the [gates](./operating-model/gates-and-escalation.md): actions that touch production, secrets, irreversible writes, outside communication or cost wait for explicit operator approval.
 
 Principles that are predominantly cultural stay here, in this document, and don't appear in the invariants page:
 

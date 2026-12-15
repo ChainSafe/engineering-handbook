@@ -113,7 +113,7 @@ That is the default. Everything else is on-demand.
 - **[`.invariants` starter kit](https://github.com/boorich/.invariants-starter-kit)** — when doing architecture or system-design work. Coordinate with `@boorich` as the framework maintainer.
 - **Linear / Jira / project-tracker MCPs** — when the task involves issue triage, sprint planning, or status updates.
 - **Slack / Discord / email MCPs** — when the task involves communication. Note the [external-communication gate](./gates-and-escalation.md#4-external-communication).
-- **Product-specific repos** (`ChainSafe/forest`, `ChainSafe/lodestar`, `ChainSafe/sygma`, etc.) — when working on that product. Do not load a product repo just to browse it; the operator authorized work on a specific scope.
+- **Product-specific repos** (`ChainSafe/forest`, `ChainSafe/lodestar`, `ChainSafe/sygma`, etc.) — when working on that product, or when the task depends on its code (a shared library, an integration point). Read what the task needs; changes stay within the authorized scope.
 - **Daml MCP server (`daml-autopilot`)** — when authoring or reviewing Daml / Canton code. ChainSafe's own tool: *Daml Reason* (canonical-pattern search + authorization-model extraction) and *Daml Automater* (environment / CI / build guidance). We dogfood it; it is the recommended Daml dev assistant. The hosted MCP server is **pay-as-you-go**, billed per use via a Canton payer party, so its use falls under the [cost gate](./gates-and-escalation.md#7-cost-and-external-resource-creation) — provision the payer party deliberately. The free [`ChainSafe/canton-ci`](https://github.com/ChainSafe/canton-ci) GitHub Actions need no MCP and carry no per-use cost. Setup and config: [`../languages/daml/developer.md`](../languages/daml/developer.md).
 
 ### Tools to be skeptical of
@@ -161,7 +161,7 @@ Ask the operator only when two skills compete for the same task — two differen
 - **"Load every available MCP."** More tools means more surface area, more confusion, and more places for the agent to do something the operator did not authorize.
 - **"Combine competing workflows into one mega-flow."** Complementary skills compose (see above); competing workflows do not. If a task does not match a skill, work from the contract.
 - **"Silently switch model mid-session."** Agents do not switch models. Agents surface model-mismatch and let the operator decide.
-- **"Browse product repos for context."** If you have not been authorized to work on a product, do not load its repo just because it looks relevant.
+- **"Browse product repos for background."** Read the code the task depends on, including in another product's repo ([Reason broadly, execute narrowly](../PRINCIPLES.md)). Do not load a repo the task doesn't need just because it looks related.
 
 ## Related
 
